@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สมุดเรียน Deutsch ของ Maple</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#D97706;--p2:#F59E0B;--s:#E11D48;--a:#0D9488;
+  --bg:#FFFBF0;--card:#FFFFFF;--txt:#1C1917;--muted:#78716C;
+  --ok:#16A34A;--err:#DC2626;--warn:#F97316;
+  --shadow-warm:rgba(217,119,6,0.15);
+  --shadow-card:0 1px 3px rgba(0,0,0,0.07),0 8px 28px rgba(0,0,0,0.07),0 0 0 1px rgba(217,119,6,0.07);
+}
+body{font-family:'Nunito','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:80px;
+  background-image:radial-gradient(circle,rgba(217,119,6,0.05) 1px,transparent 1px);
+  background-size:28px 28px;}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,251,240,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;justify-content:space-around;padding:8px 0 16px;box-shadow:0 -1px 0 rgba(217,119,6,0.12),0 -8px 32px rgba(0,0,0,0.06);z-index:100}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:6px 10px;border-radius:14px;transition:all .2s;border:none;background:none;font-size:10px;font-weight:700;color:var(--muted);font-family:inherit;letter-spacing:.3px}
+.nav-btn.active{color:var(--p);background:rgba(217,119,6,0.1)}
+.nav-ico{font-size:22px}
+
+/* PAGE */
+.page{display:none}.page.active{display:block}
+
+/* HEADER */
+.hdr{padding:22px 20px 32px;text-align:center;color:#fff}
+.hdr h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
+.hdr p{font-size:14px;opacity:.85;margin-top:4px}
+.hdr-blue{background:linear-gradient(135deg,#1E40AF,#3B82F6)}
+.hdr-pink{background:linear-gradient(135deg,#9D174D,#EC4899)}
+.hdr-green{background:linear-gradient(135deg,#065F46,#10B981)}
+.hdr-orange{background:linear-gradient(135deg,var(--p),var(--p2))}
+
+/* CARD */
+.card{background:var(--card);border-radius:20px;padding:20px;margin:12px 16px;box-shadow:var(--shadow-card);border:1px solid rgba(217,119,6,0.06)}
+.sec-title{font-size:18px;font-weight:800;margin:20px 16px 8px;color:var(--txt)}
+.sec-sub{font-size:13px;color:var(--muted);margin:-4px 16px 12px;font-weight:600}
+
+/* XP BAR */
+.xpbar-wrap{padding:14px 20px;background:var(--card);margin:0 16px 16px;border-radius:20px;box-shadow:var(--shadow-card);border:1px solid rgba(217,119,6,0.06)}
+.xpbar-top{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px}
+.xpbar-lbl{color:var(--muted);font-weight:600}.xpbar-val{font-weight:800;color:var(--p)}
+.xpbar-bg{height:10px;background:rgba(217,119,6,0.12);border-radius:10px;overflow:hidden}
+.xpbar-fill{height:100%;background:linear-gradient(90deg,var(--p),var(--p2),#FCD34D);border-radius:10px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+
+/* HOME HERO */
+.hero{background:linear-gradient(160deg,#0F172A 0%,#1E1B4B 55%,#312E81 100%);padding:48px 24px 60px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:380px;height:380px;background:radial-gradient(circle,rgba(217,119,6,.28) 0%,transparent 65%);top:-140px;right:-80px;pointer-events:none}
+.hero::after{content:'';position:absolute;width:220px;height:220px;background:radial-gradient(circle,rgba(245,158,11,.18) 0%,transparent 65%);bottom:-80px;left:-40px;pointer-events:none}
+.hero h1{font-size:30px;font-weight:900;line-height:1.25;letter-spacing:-.5px;position:relative}
+.hero p{font-size:15px;opacity:.85;margin-top:10px;font-weight:600;position:relative}
+.mascot{font-size:80px;margin-bottom:16px;display:block;animation:popIn .6s cubic-bezier(.175,.885,.32,1.275);position:relative;filter:drop-shadow(0 8px 24px rgba(217,119,6,.4))}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 16px;margin:-26px 0 16px}
+.stat-card{background:var(--card);border-radius:20px;padding:16px 8px;text-align:center;box-shadow:var(--shadow-card);border:1px solid rgba(217,119,6,0.06)}
+.stat-val{font-size:28px;font-weight:900;color:var(--p)}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600}
+
+/* QUICK GRID */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.qbtn{background:var(--card);border:1px solid rgba(217,119,6,0.08);border-radius:20px;padding:22px 14px;text-align:center;cursor:pointer;box-shadow:var(--shadow-card);transition:all .25s cubic-bezier(.4,0,.2,1)}
+.qbtn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 32px rgba(217,119,6,.18);border-color:var(--p)}
+.qbtn-ico{font-size:38px;margin-bottom:12px;display:block}
+.qbtn-title{font-size:14px;font-weight:800;color:var(--txt)}
+.qbtn-sub{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600}
+
+/* QUIZ CATEGORIES */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.cat-btn{background:var(--card);border:2px solid transparent;border-radius:20px;padding:18px 12px;text-align:center;cursor:pointer;transition:all .25s;box-shadow:var(--shadow-card)}
+.cat-btn:hover{transform:translateY(-3px);border-color:var(--p);box-shadow:0 8px 24px rgba(217,119,6,.15)}
+.cat-ico{font-size:34px;margin-bottom:10px}
+.cat-name{font-size:13px;font-weight:800}
+.cat-cnt{font-size:11px;color:var(--muted);margin-top:3px;font-weight:600}
+
+/* QUIZ ACTIVE */
+.q-topbar{padding:14px 16px 0;display:flex;align-items:center;gap:12px}
+.q-topbar button{background:none;border:none;font-size:26px;cursor:pointer;line-height:1}
+.q-progress-wrap{flex:1}.q-score{font-size:14px;font-weight:800;color:var(--p)}
+
+.qdots{display:flex;justify-content:center;gap:6px;margin:8px 0 14px}
+.qdot{width:8px;height:8px;border-radius:50%;background:rgba(217,119,6,.15);transition:.3s}
+.qdot.done{background:var(--ok)}.qdot.bad{background:var(--err)}.qdot.cur{background:var(--p);width:26px;border-radius:4px}
+
+.qcard{background:var(--card);border-radius:24px;padding:24px 20px;box-shadow:var(--shadow-card);border:1px solid rgba(217,119,6,0.06);margin-bottom:14px}
+.qbadge{display:inline-block;background:rgba(217,119,6,.1);color:var(--p);font-size:11px;font-weight:800;padding:4px 12px;border-radius:20px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.6px}
+.qtext{font-size:17px;font-weight:700;line-height:1.6;margin-bottom:8px}
+.qctx{font-size:15px;background:rgba(217,119,6,.06);padding:12px 16px;border-radius:12px;margin:10px 0;line-height:1.7;font-style:italic;border-left:3px solid var(--p)}
+
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opt{background:#FFFFFF;border:1.5px solid #E8E4DC;border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;font-size:15px;transition:all .2s;display:flex;align-items:center;gap:12px;color:var(--txt);font-family:inherit;width:100%;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,0.05)}
+.opt:hover:not(:disabled){border-color:var(--p);background:rgba(217,119,6,.04);transform:translateX(3px);box-shadow:0 3px 12px rgba(217,119,6,.12)}
+.opt.ok{border-color:var(--ok);background:rgba(22,163,74,.08);color:#14532D}
+.opt.err{border-color:var(--err);background:rgba(220,38,38,.07);color:#7F1D1D}
+.opt-let{width:30px;height:30px;border-radius:50%;background:rgba(217,119,6,.1);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;color:var(--p)}
+.opt.ok .opt-let{background:var(--ok);color:#fff}
+.opt.err .opt-let{background:var(--err);color:#fff}
+
+.fb{border-radius:16px;padding:16px 18px;margin-top:12px;display:none}
+.fb.show{display:block}
+.fb.ok{background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.25)}
+.fb.err{background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.25)}
+.fb-title{font-size:15px;font-weight:800;margin-bottom:6px}
+.fb.ok .fb-title{color:#14532D}.fb.err .fb-title{color:#7F1D1D}
+.fb-thai{font-size:14px;line-height:1.75;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08)}
+.fb-lbl{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px}
+
+.next-btn{width:100%;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border:none;border-radius:16px;padding:17px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px;display:none;font-family:inherit;letter-spacing:.3px;box-shadow:0 4px 16px rgba(217,119,6,.3);transition:all .2s}
+.next-btn.show{display:block}
+.next-btn:hover{box-shadow:0 8px 28px rgba(217,119,6,.45);transform:translateY(-1px)}
+
+/* RESULT */
+.result{text-align:center;padding:36px 20px}
+.result-emoji{font-size:88px;filter:drop-shadow(0 6px 16px rgba(217,119,6,.3))}
+.result-score{font-size:52px;font-weight:900;color:var(--p);margin:14px 0 4px;letter-spacing:-1px}
+.result-sub{font-size:15px;color:var(--muted);font-weight:600}
+.result-xp{display:inline-block;background:rgba(217,119,6,.1);color:var(--p);padding:8px 24px;border-radius:20px;font-weight:800;font-size:18px;margin:14px 0}
+.result-msg{font-size:15px;line-height:1.75;margin:10px 0 22px;font-weight:600}
+.stars{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.star{font-size:44px;opacity:.15;transition:.45s}
+.star.on{opacity:1;animation:popIn .6s cubic-bezier(.175,.885,.32,1.275) forwards}
+.rbtn{background:var(--card);border:2px solid var(--p);color:var(--p);border-radius:16px;padding:13px 26px;font-size:15px;font-weight:800;cursor:pointer;margin:6px;font-family:inherit;transition:all .2s}
+.rbtn:hover{background:var(--p);color:#fff;box-shadow:0 4px 14px rgba(217,119,6,.3)}
+.hbtn{background:linear-gradient(135deg,var(--p),var(--p2));border:none;color:#fff;border-radius:16px;padding:13px 26px;font-size:15px;font-weight:800;cursor:pointer;margin:6px;font-family:inherit;box-shadow:0 4px 14px rgba(217,119,6,.25);transition:all .2s}
+.hbtn:hover{box-shadow:0 8px 24px rgba(217,119,6,.4);transform:translateY(-1px)}
+
+/* VOCAB */
+.search-box{width:100%;padding:12px 16px;border:2px solid rgba(217,119,6,0.15);border-radius:14px;font-size:15px;outline:none;font-family:inherit;transition:.2s;font-weight:600;background:var(--card)}
+.search-box:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(217,119,6,.1)}
+.chips{display:flex;gap:8px;padding:0 16px;overflow-x:auto;margin-bottom:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:7px 16px;border-radius:20px;border:1.5px solid rgba(217,119,6,.2);background:var(--card);font-size:13px;cursor:pointer;transition:.2s;color:var(--txt);font-weight:700;font-family:inherit}
+.chip.active{background:var(--p);color:#fff;border-color:var(--p);box-shadow:0 2px 10px rgba(217,119,6,.3)}
+.vtbl{width:100%;border-collapse:collapse;font-size:14px}
+.vtbl thead th{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:10px 12px;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:800}
+.vtbl thead th:first-child{border-radius:8px 0 0 0}
+.vtbl thead th:last-child{border-radius:0 8px 0 0}
+.vtbl tbody tr{border-bottom:1px solid rgba(217,119,6,.07)}
+.vtbl tbody tr:hover{background:rgba(217,119,6,.04)}
+.vtbl td{padding:10px 12px;vertical-align:top}
+.vde{font-weight:700}.vph{color:var(--muted);font-style:italic;font-size:13px}
+
+/* GRAMMAR */
+.gram-card{background:var(--card);border-radius:20px;margin:12px 16px;overflow:hidden;box-shadow:var(--shadow-card);border:1px solid rgba(217,119,6,.06)}
+.gram-hdr{padding:18px 20px;color:#fff}
+.gram-hdr h3{font-size:16px;font-weight:800;letter-spacing:-.2px}
+.gram-hdr p{font-size:12px;opacity:.88;margin-top:3px;font-weight:600}
+.gram-body{padding:16px 20px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.gtbl th{background:rgba(217,119,6,.07);padding:8px 10px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);font-weight:800}
+.gtbl td{padding:9px 10px;border-bottom:1px solid rgba(217,119,6,.07)}
+.hl{color:var(--s);font-weight:800}
+.hl2{color:var(--ok);font-weight:800}
+.hl3{color:var(--warn);font-weight:800}
+.hl4{color:#7C3AED;font-weight:800}
+.ex{background:#F8F8FF;border-left:3px solid var(--p);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px;line-height:1.9}
+.gram-note{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.6}
+
+/* ANIMS */
+@keyframes popIn{0%{transform:scale(.7);opacity:0}65%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes slideUp{0%{transform:translateY(16px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,119,6,.4)}50%{box-shadow:0 0 0 8px rgba(217,119,6,0)}}
+.pop-in{animation:popIn .35s cubic-bezier(.175,.885,.32,1.275) forwards}
+.shake{animation:shake .35s ease}
+.slide-up{animation:slideUp .3s ease forwards}
+
+/* BADGE */
+.streak-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:7px 16px;border-radius:20px;font-size:13px;font-weight:800;margin:0 16px 4px;box-shadow:0 3px 12px rgba(217,119,6,.3)}
+
+/* ÜBUNGEN */
+.ex-card{background:#fff;border-radius:16px;margin:12px 16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.ex-hdr{padding:14px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.ex-hdr-ico{font-size:26px;flex-shrink:0}
+.ex-hdr-info{flex:1}
+.ex-hdr-title{font-size:15px;font-weight:700}
+.ex-hdr-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.ex-hdr-arr{font-size:16px;color:var(--muted);transition:.3s}
+.ex-hdr-arr.open{transform:rotate(180deg)}
+.ex-body{padding:16px 20px;border-top:1px solid #F0F0F8;display:none}
+.ex-body.open{display:block}
+.lt-text{font-size:14px;line-height:2.5;background:#F8F8FF;padding:14px;border-radius:12px;white-space:pre-wrap}
+.gap{display:inline-block;min-width:72px;border-bottom:2.5px solid var(--p);padding:2px 6px;margin:0 2px;cursor:pointer;border-radius:4px 4px 0 0;text-align:center;font-weight:700;color:var(--p);background:rgba(108,99,255,.06)}
+.gap:hover:not(.ok):not(.err){background:rgba(108,99,255,.14)}
+.gap.filled{background:rgba(108,99,255,.12)}
+.gap.ok{border-color:var(--ok);background:rgba(76,175,80,.12);color:#2E7D32;cursor:default}
+.gap.err{border-color:var(--err);background:rgba(244,67,54,.1);color:#C62828;cursor:default}
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.wb-word{padding:8px 16px;background:var(--p);color:#fff;border:none;border-radius:20px;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s;font-weight:600}
+.wb-word:hover:not([disabled]){background:var(--p2);transform:translateY(-2px)}
+.wb-word[disabled]{background:#C8C8DC;cursor:default}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-item{padding:10px 12px;border:2px solid #E0E0EE;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;text-align:center;transition:.2s;background:#fff}
+.match-item:hover:not(.matched):not(.wrong-flash){border-color:var(--p);background:rgba(108,99,255,.05)}
+.match-item.selected{border-color:var(--p);background:rgba(108,99,255,.1);color:var(--p)}
+.match-item.matched{border-color:var(--ok);background:rgba(76,175,80,.1);color:#2E7D32;cursor:default}
+.match-item.wrong-flash{border-color:var(--err);background:rgba(244,67,54,.1);animation:shake .3s ease}
+.oo-group{background:#F8F8FF;border-radius:12px;padding:14px;margin-bottom:10px}
+.oo-label{font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.oo-words{display:flex;flex-wrap:wrap;gap:8px}
+.oo-word{padding:8px 14px;background:#fff;border:2px solid #E0E0EE;border-radius:20px;font-size:14px;cursor:pointer;transition:.2s;font-family:inherit;font-weight:500}
+.oo-word:hover:not(.oo-correct):not(.oo-wrong):not(.oo-done){border-color:var(--p)}
+.oo-word.oo-correct{border-color:var(--ok);background:rgba(76,175,80,.12);color:#2E7D32;cursor:default}
+.oo-word.oo-wrong{border-color:var(--err);background:rgba(244,67,54,.1);color:#C62828;animation:shake .3s ease}
+.oo-word.oo-done{opacity:.4;cursor:default}
+.weil-q{background:#F8F8FF;border-radius:12px;padding:14px;margin-bottom:10px}
+.weil-q-text{font-size:15px;font-weight:600;margin-bottom:10px;line-height:1.6}
+.weil-opts{display:flex;flex-direction:column;gap:8px}
+.weil-opt{padding:10px 14px;border:2px solid #E0E0EE;border-radius:10px;cursor:pointer;font-size:14px;background:#fff;transition:.2s;font-family:inherit;text-align:left}
+.weil-opt:hover:not([disabled]){border-color:var(--p);background:rgba(108,99,255,.05)}
+.weil-opt.ok{border-color:var(--ok);background:rgba(76,175,80,.1);color:#2E7D32}
+.weil-opt.err{border-color:var(--err);background:rgba(244,67,54,.1);color:#C62828}
+.sb-text-box{background:#F8F8FF;border-radius:12px;padding:14px;font-size:14px;line-height:1.8;margin-bottom:14px;border-left:3px solid var(--a)}
+.sb-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.sb-field{display:flex;flex-direction:column;gap:4px}
+.sb-field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.sb-field input{padding:10px 12px;border:2px solid #E0E0EE;border-radius:8px;font-size:14px;font-family:inherit;outline:none;transition:.2s}
+.sb-field input:focus{border-color:var(--p)}
+.sb-field input.ok{border-color:var(--ok);background:rgba(76,175,80,.08)}
+.sb-field input.err{border-color:var(--err);background:rgba(244,67,54,.06)}
+.ex-check-btn{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px;font-family:inherit;width:100%}
+.ex-result{border-radius:12px;padding:14px;margin-top:10px;display:none;font-size:14px;line-height:1.8}
+.ex-result.ok{background:rgba(76,175,80,.1);border:1px solid rgba(76,175,80,.3);color:#2E7D32}
+.ex-result.mix{background:rgba(255,152,0,.1);border:1px solid rgba(255,152,0,.3);color:#E65100}
+.ex-result.bad{background:rgba(244,67,54,.08);border:1px solid rgba(244,67,54,.3);color:#C62828}
+.ex-reset-btn{background:none;border:2px solid var(--p);color:var(--p);border-radius:10px;padding:8px 18px;font-size:13px;cursor:pointer;margin-top:8px;font-family:inherit}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:rgba(217,119,6,.3);border-radius:4px}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE – TABLET  640px+
+══════════════════════════════════════════════════════ */
+@media(min-width:640px){
+  body{max-width:720px;margin:0 auto;}
+  .nav{max-width:720px;left:50%;transform:translateX(-50%);right:auto;border-radius:24px 24px 0 0;}
+  .hero{padding:56px 40px 72px;}
+  .hero h1{font-size:36px;}
+  .mascot{font-size:92px;}
+  .stats{gap:16px;padding:0 24px;}
+  .stat-val{font-size:30px;}
+  .stat-card{padding:20px 10px;}
+  .xpbar-wrap{margin:0 24px 20px;border-radius:24px;}
+  .qgrid,.cats{padding:0 24px;gap:16px;}
+  .qbtn{padding:26px 18px;}
+  .qbtn-ico{font-size:42px;}
+  .card,.gram-card,.ex-card{margin:14px 24px;border-radius:24px;}
+  .sec-title{font-size:20px;margin:24px 24px 8px;}
+  .chips{padding:0 24px;}
+  .search-box{font-size:16px;padding:14px 18px;}
+  .qtext{font-size:19px;}
+  .opt{font-size:16px;padding:16px 20px;}
+  .hdr{padding:28px 32px 40px;}
+  .hdr h1{font-size:28px;}
+  .gram-grid,.ueb-grid{padding:0 12px;}
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE – DESKTOP  1024px+
+══════════════════════════════════════════════════════ */
+@media(min-width:1024px){
+  body{max-width:none;margin:0;padding-left:260px;padding-bottom:0;background-size:36px 36px;}
+
+  /* ── SIDEBAR NAV ── */
+  .nav{position:fixed;left:0;top:0;bottom:0;width:260px;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0 16px 24px;gap:4px;border-top:none;border-right:1px solid rgba(217,119,6,.1);box-shadow:4px 0 32px rgba(0,0,0,.04);border-radius:0;transform:none;right:auto;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);overflow-y:auto;}
+  .nav::before{content:'🌸  สมุดเรียนของ Maple';display:block;font-size:18px;font-weight:900;color:var(--txt);padding:28px 12px 20px;border-bottom:1px solid rgba(217,119,6,.12);margin-bottom:12px;font-family:'Nunito',sans-serif;letter-spacing:-.3px;}
+  .nav-btn{flex-direction:row;gap:12px;padding:13px 16px;justify-content:flex-start;font-size:15px;border-radius:14px;width:100%;}
+  .nav-ico{font-size:22px;flex-shrink:0;}
+
+  /* ── HERO ── */
+  .hero{padding:64px 48px 84px;}
+  .hero h1{font-size:44px;max-width:580px;margin:0 auto;}
+  .mascot{font-size:100px;}
+  .hero p{font-size:17px;}
+
+  /* ── HOME ── */
+  .stats{max-width:820px;margin:-40px auto 24px;padding:0 32px;}
+  .stat-val{font-size:34px;}
+  .stat-card{padding:22px 12px;}
+  .xpbar-wrap{max-width:820px;margin:0 auto 24px;padding:16px 24px;}
+  .sec-title{max-width:820px;margin:28px auto 10px;padding:0 32px;font-size:22px;}
+  .qgrid{max-width:820px;margin:0 auto;padding:0 32px;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .qbtn{padding:28px 16px;}
+  .qbtn-ico{font-size:40px;}
+
+  /* ── QUIZ ── */
+  .cats{max-width:820px;margin:0 auto;padding:0 32px;grid-template-columns:repeat(3,1fr);}
+  .q-topbar{max-width:740px;margin:0 auto;}
+  #qz-area{max-width:740px;margin:0 auto;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;}
+  .next-btn,.next-btn.show{max-width:740px;margin-left:auto;margin-right:auto;display:block;}
+  #qz-result .card{max-width:620px;margin:20px auto;}
+
+  /* ── GRAMMAR ── */
+  .hdr{padding:40px 48px 56px;}
+  .hdr h1{font-size:32px;}
+  .gram-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:960px;margin:0 auto;padding:0 16px;}
+  .gram-grid .gram-card{margin:8px;border-radius:20px;}
+
+  /* ── VOCAB ── */
+  .card{max-width:960px;margin:12px auto;}
+  .chips{max-width:960px;margin:0 auto 12px;padding:0 32px;}
+  #pg-vocab>div:first-of-type{max-width:960px;margin:0 auto;padding:14px 32px 8px;}
+
+  /* ── ÜBUNGEN ── */
+  .ueb-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:960px;margin:0 auto;padding:0 16px;}
+  .ueb-grid .ex-card{margin:8px;border-radius:20px;}
+  .sb-form{grid-template-columns:repeat(3,1fr);}
+  .page.active{min-height:100vh;}
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE – LARGE DESKTOP  1440px+
+══════════════════════════════════════════════════════ */
+@media(min-width:1440px){
+  body{padding-left:280px;}
+  .nav{width:280px;}
+  .stats,.xpbar-wrap{max-width:960px;}
+  .qgrid{max-width:960px;}
+  .gram-grid,.ueb-grid,.card,.cats{max-width:1120px;}
+  .q-topbar,#qz-area{max-width:820px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════════════════ -->
+<div id="pg-home" class="page active">
+  <div class="hero">
+    <span class="mascot">📖</span>
+    <h1>สมุดเรียน Deutsch<br>ของ Maple 🌸</h1>
+    <p>เตรียมสอบ Momente A2.1 · Kapitel 3 · 4 · 5</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><div class="stat-val" id="h-xp">0</div><div class="stat-lbl">⭐ XP</div></div>
+    <div class="stat-card"><div class="stat-val" id="h-ok">0</div><div class="stat-lbl">✅ ถูก</div></div>
+    <div class="stat-card"><div class="stat-val" id="h-str">0</div><div class="stat-lbl">🔥 Streak</div></div>
+  </div>
+
+  <div class="xpbar-wrap">
+    <div class="xpbar-top"><span class="xpbar-lbl">ความคืบหน้า (Fortschritt)</span><span class="xpbar-val" id="h-pct">0%</span></div>
+    <div class="xpbar-bg"><div class="xpbar-fill" id="h-bar" style="width:0%"></div></div>
+  </div>
+
+  <p class="sec-title">เริ่มเลย! 🚀</p>
+  <div class="qgrid">
+    <button class="qbtn" onclick="startQuiz('all')">
+      <div class="qbtn-ico">🎯</div><div class="qbtn-title">Quiz ทั้งหมด</div><div class="qbtn-sub">55+ คำถาม</div>
+    </button>
+    <button class="qbtn" onclick="nav('vocab')">
+      <div class="qbtn-ico">📖</div><div class="qbtn-title">คำศัพท์</div><div class="qbtn-sub">75 คำ</div>
+    </button>
+    <button class="qbtn" onclick="nav('grammar')">
+      <div class="qbtn-ico">📐</div><div class="qbtn-title">ไวยากรณ์</div><div class="qbtn-sub">9 หัวข้อ</div>
+    </button>
+    <button class="qbtn" onclick="nav('uebungen')">
+      <div class="qbtn-ico">✏️</div><div class="qbtn-title">Übungen</div><div class="qbtn-sub">15 แบบฝึกหัด</div>
+    </button>
+  </div>
+
+  <div style="height:20px"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     QUIZ PAGE
+══════════════════════════════════════════════════════ -->
+<div id="pg-quiz" class="page">
+
+  <!-- Category select -->
+  <div id="qz-cats">
+    <div class="hdr hdr-blue"><h1>🎯 Quiz</h1><p>เลือกหัวข้อที่ต้องการฝึก</p></div>
+    <div style="height:16px"></div>
+    <div class="cats">
+      <button class="cat-btn" onclick="startQuiz('wohnen')">
+        <div class="cat-ico">🏠</div><div class="cat-name">WG &amp; Wohnen</div><div class="cat-cnt">บ้านและที่พัก · 8 ข้อ</div>
+      </button>
+      <button class="cat-btn" onclick="startQuiz('arbeit')">
+        <div class="cat-ico">💼</div><div class="cat-name">Arbeit &amp; Beruf</div><div class="cat-cnt">งานและอาชีพ · 7 ข้อ</div>
+      </button>
+      <button class="cat-btn" onclick="startQuiz('grammatik')">
+        <div class="cat-ico">📐</div><div class="cat-name">Grammatik</div><div class="cat-cnt">ไวยากรณ์ · 10 ข้อ</div>
+      </button>
+      <button class="cat-btn" onclick="startQuiz('freizeit')">
+        <div class="cat-ico">🎭</div><div class="cat-name">Freizeit &amp; Hobby</div><div class="cat-cnt">กิจกรรมยามว่าง · 6 ข้อ</div>
+      </button>
+      <button class="cat-btn" onclick="startQuiz('pruefung')">
+        <div class="cat-ico">📝</div><div class="cat-name">Prüfungstraining</div><div class="cat-cnt">ฝึกสอบจริง · 6 ข้อ</div>
+      </button>
+      <button class="cat-btn" onclick="startQuiz('all')" style="border-color:var(--p)">
+        <div class="cat-ico">🌟</div><div class="cat-name">Alles zusammen!</div><div class="cat-cnt">ทุกหัวข้อ · 37 ข้อ</div>
+      </button>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+
+  <!-- Active quiz -->
+  <div id="qz-active" style="display:none">
+    <div class="q-topbar">
+      <button onclick="exitQuiz()">←</button>
+      <div class="q-progress-wrap">
+        <div class="xpbar-bg"><div class="xpbar-fill" id="qz-bar" style="width:0%"></div></div>
+      </div>
+      <span class="q-score" id="qz-score">⭐ 0</span>
+    </div>
+    <div id="qz-area" style="padding:0 16px"></div>
+  </div>
+
+  <!-- Result -->
+  <div id="qz-result" style="display:none">
+    <div class="card result">
+      <div class="result-emoji" id="r-emoji">🎉</div>
+      <div class="result-score" id="r-score">0/0</div>
+      <div class="stars"><span class="star" id="s1">⭐</span><span class="star" id="s2">⭐</span><span class="star" id="s3">⭐</span></div>
+      <div class="result-xp" id="r-xp">+0 XP</div>
+      <div class="result-msg" id="r-msg"></div>
+      <button class="rbtn" onclick="retryQuiz()">🔄 ลองใหม่อีกครั้ง</button>
+      <button class="hbtn" onclick="exitQuiz()">🏠 กลับหน้าหลัก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     VOCABULARY PAGE
+══════════════════════════════════════════════════════ -->
+<div id="pg-vocab" class="page">
+  <div class="hdr hdr-green"><h1>📖 Vokabeln</h1><p>คำศัพท์สำคัญ Kapitel 3–5</p></div>
+  <div style="padding:14px 16px 8px">
+    <input class="search-box" id="v-search" type="text" placeholder="🔍 ค้นหาคำศัพท์..." oninput="renderVocab()">
+  </div>
+  <div class="chips">
+    <button class="chip active" onclick="setVCat('all',this)">ทั้งหมด</button>
+    <button class="chip" onclick="setVCat('wohnen',this)">🏠 Wohnen</button>
+    <button class="chip" onclick="setVCat('arbeit',this)">💼 Arbeit</button>
+    <button class="chip" onclick="setVCat('freizeit',this)">🎭 Freizeit</button>
+    <button class="chip" onclick="setVCat('natur',this)">🌿 Natur</button>
+    <button class="chip" onclick="setVCat('adj',this)">🎨 Adjektive</button>
+    <button class="chip" onclick="setVCat('intl',this)">🌍 Internat.</button>
+    <button class="chip" onclick="setVCat('misc',this)">💬 Sonstiges</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="vtbl">
+      <thead><tr><th>Deutsch</th><th>Aussprache</th><th>ภาษาไทย</th></tr></thead>
+      <tbody id="vtbody"></tbody>
+    </table>
+  </div>
+  <div style="height:20px"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     GRAMMAR PAGE
+══════════════════════════════════════════════════════ -->
+<div id="pg-grammar" class="page">
+  <div class="hdr hdr-pink"><h1>📐 Grammatik</h1><p>ไวยากรณ์ Kapitel 3–5 พร้อมคำอธิบายภาษาไทย</p></div>
+<div class="gram-grid">
+  <!-- Artikel -->
+  <div class="gram-card">
+    <div class="gram-hdr hdr-blue"><h3>🔵 Der Artikel: der / die / das</h3><p>คำนำหน้านาม – ต้องจำให้ได้!</p></div>
+    <div class="gram-body">
+      <p class="gram-note">ภาษาเยอรมันมีคำนำหน้านาม 3 เพศ จำพร้อมกับคำนามเสมอ!</p>
+      <table class="gtbl">
+        <thead><tr><th>Artikel</th><th>เพศ</th><th>ตัวอย่าง</th></tr></thead>
+        <tbody>
+          <tr><td><span class="hl">der</span></td><td>maskulin (เพศชาย)</td><td>der Berg, der Mann, der Beruf</td></tr>
+          <tr><td><span class="hl2">die</span></td><td>feminin (เพศหญิง)</td><td>die Stadt, die Miete, die Arbeit</td></tr>
+          <tr><td><span class="hl3">das</span></td><td>neutrum (เพศกลาง)</td><td>das Zimmer, das Meer, das Büro</td></tr>
+          <tr><td><span class="hl4">die</span></td><td>Plural (พหูพจน์)</td><td>die Berge, die Städte, die Zimmer</td></tr>
+        </tbody>
+      </table>
+      <div class="ex">💡 <b>เคล็ดลับ:</b> ไม่ใช่แค่ "Zimmer" แต่ "<span class="hl3">das</span> Zimmer" – จำคู่กันเสมอ!<br>
+      <b>Kasus (กรณี) ที่สำคัญ:</b><br>
+      Nominativ (ประธาน): <b>der</b> Berg ist hoch<br>
+      Akkusativ (กรรม): Ich sehe <b>den</b> Berg<br>
+      Dativ (ทางอ้อม): Ich fahre zum / zu <b>dem</b> Berg</div>
+    </div>
+  </div>
+
+  <!-- Plural -->
+  <div class="gram-card">
+    <div class="gram-hdr hdr-green"><h3>📊 Plural (พหูพจน์)</h3><p>วิธีสร้างรูปพหูพจน์</p></div>
+    <div class="gram-body">
+      <table class="gtbl">
+        <thead><tr><th>รูปแบบ</th><th>Singular</th><th>Plural</th><th>ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><td>+<span class="hl">-e</span></td><td>der Tag</td><td>die Tag<span class="hl">e</span></td><td>วัน</td></tr>
+          <tr><td>+<span class="hl">-en</span></td><td>die Frau</td><td>die Frau<span class="hl">en</span></td><td>ผู้หญิง</td></tr>
+          <tr><td>+<span class="hl">-er</span></td><td>das Kind</td><td>die Kind<span class="hl">er</span></td><td>เด็ก</td></tr>
+          <tr><td>Umlaut+<span class="hl">-e</span></td><td>die Stadt</td><td>die St<span class="hl">ä</span>dte</td><td>เมือง</td></tr>
+          <tr><td>gleich</td><td>das Zimmer</td><td>die Zimmer</td><td>ห้อง</td></tr>
+          <tr><td>+<span class="hl">-s</span></td><td>das Hobby</td><td>die Hobby<span class="hl">s</span></td><td>งานอดิเรก</td></tr>
+        </tbody>
+      </table>
+      <div class="ex">⚠️ คำที่ลงท้าย -er, -el, -en มักจะ Plural = Singular<br>
+      der Lehrer → die Lehrer, das Zimmer → die Zimmer</div>
+    </div>
+  </div>
+
+  <!-- weil / deshalb -->
+  <div class="gram-card">
+    <div class="gram-hdr hdr-blue"><h3>🔗 weil / deshalb</h3><p>เพราะว่า / ดังนั้น – กริยาอยู่ต่างตำแหน่ง!</p></div>
+    <div class="gram-body">
+      <table class="gtbl">
+        <thead><tr><th>คำเชื่อม</th><th>ความหมาย</th><th>กริยาอยู่ที่...</th></tr></thead>
+        <tbody>
+          <tr><td><span class="hl">weil</span></td><td>เพราะว่า</td><td>ท้ายประโยคเสมอ ⬅️</td></tr>
+          <tr><td><span class="hl">deshalb</span></td><td>ดังนั้น</td><td>ตำแหน่งปกติ (Position 2)</td></tr>
+        </tbody>
+      </table>
+      <div class="ex">
+        ✅ Ich bin müde, <span class="hl">weil</span> ich viel gearbeitet <b>habe</b>.<br>
+        <small>(ฉันเหนื่อย เพราะฉันทำงานมาก → "habe" อยู่ท้าย)</small><br><br>
+        ✅ Ich habe viel gearbeitet, <span class="hl">deshalb</span> <b>bin</b> ich müde.<br>
+        <small>(ฉันทำงานมาก ดังนั้นฉันจึงเหนื่อย → "bin" อยู่หลัง deshalb ทันที)</small><br><br>
+        ❌ weil ich <b>bin</b> müde → ผิด!<br>
+        ❌ deshalb ich <b>bin</b> müde → ผิด! (ต้องมี Inversion: deshalb bin <b>ich</b>)
+      </div>
+    </div>
+  </div>
+
+  <!-- Adjektiv-Endungen -->
+  <div class="gram-card">
+    <div class="gram-hdr hdr-orange"><h3>🎨 Adjektiv-Endungen</h3><p>คำคุณศัพท์ – การลงท้ายตามเพศและกรณี</p></div>
+    <div class="gram-body">
+      <p class="gram-note">หลัง <b>bestimmter Artikel (der/die/das)</b>:</p>
+      <table class="gtbl">
+        <thead><tr><th>Kasus</th><th>maskulin</th><th>feminin</th><th>neutrum</th><th>Plural</th></tr></thead>
+        <tbody>
+          <tr><td>Nominativ</td><td>-<span class="hl">e</span></td><td>-<span class="hl">e</span></td><td>-<span class="hl">e</span></td><td>-<span class="hl">en</span></td></tr>
+          <tr><td>Akkusativ</td><td>-<span class="hl">en</span></td><td>-<span class="hl">e</span></td><td>-<span class="hl">e</span></td><td>-<span class="hl">en</span></td></tr>
+          <tr><td>Dativ</td><td>-<span class="hl">en</span></td><td>-<span class="hl">en</span></td><td>-<span class="hl">en</span></td><td>-<span class="hl">en</span></td></tr>
+        </tbody>
+      </table>
+      <p class="gram-note" style="margin-top:12px">หลัง <b>unbestimmter Artikel (ein/eine)</b>:</p>
+      <table class="gtbl">
+        <thead><tr><th>Kasus</th><th>maskulin</th><th>feminin</th><th>neutrum</th></tr></thead>
+        <tbody>
+          <tr><td>Nominativ</td><td>-<span class="hl">er</span></td><td>-<span class="hl">e</span></td><td>-<span class="hl">es</span></td></tr>
+          <tr><td>Akkusativ</td><td>-<span class="hl">en</span></td><td>-<span class="hl">e</span></td><td>-<span class="hl">es</span></td></tr>
+        </tbody>
+      </table>
+      <div class="ex">
+        ✅ Das ist ein groß<span class="hl">es</span> Zimmer. (neutrum, Nom.)<br>
+        ✅ Ich suche eine günstig<span class="hl">e</span> Wohnung. (feminin, Akk.)<br>
+        ✅ Der groß<span class="hl">e</span> Berg ist schön. (maskulin, Nom.)
+      </div>
+    </div>
+  </div>
+
+  <!-- Modalverben -->
+  <div class="gram-card">
+    <div class="gram-hdr" style="background:linear-gradient(135deg,#9C27B0,#BA68C8)"><h3>⚙️ Modalverben</h3><p>กริยาช่วย – müssen, können, dürfen...</p></div>
+    <div class="gram-body">
+      <table class="gtbl">
+        <thead><tr><th>Verb</th><th>ความหมาย</th><th>ich</th><th>er/sie</th><th>wir</th></tr></thead>
+        <tbody>
+          <tr><td><span class="hl">müssen</span></td><td>ต้อง (จำเป็น)</td><td>muss</td><td>muss</td><td>müssen</td></tr>
+          <tr><td><span class="hl">können</span></td><td>สามารถ (ทำได้)</td><td>kann</td><td>kann</td><td>können</td></tr>
+          <tr><td><span class="hl">dürfen</span></td><td>ได้รับอนุญาต</td><td>darf</td><td>darf</td><td>dürfen</td></tr>
+          <tr><td><span class="hl">wollen</span></td><td>ต้องการ/อยาก</td><td>will</td><td>will</td><td>wollen</td></tr>
+          <tr><td><span class="hl">sollen</span></td><td>ควร (ตามคำสั่ง)</td><td>soll</td><td>soll</td><td>sollen</td></tr>
+          <tr><td><span class="hl">möchten</span></td><td>อยากได้</td><td>möchte</td><td>möchte</td><td>möchten</td></tr>
+        </tbody>
+      </table>
+      <div class="ex">
+        ✅ Ich <span class="hl">muss</span> morgen früh aufstehen. (ต้องตื่นเช้าพรุ่งนี้)<br>
+        ✅ <span class="hl">Kannst</span> du mir helfen? (ช่วยฉันได้ไหม?)<br>
+        ✅ Hier <span class="hl">darf</span> man nicht rauchen. (ห้ามสูบบุหรี่ที่นี่)<br>
+        ✅ Ich <span class="hl">möchte</span> bitte einen Kaffee. (ขอกาแฟหนึ่งแก้วนะคะ)
+      </div>
+    </div>
+  </div>
+
+  <!-- Komparativ -->
+  <div class="gram-card">
+    <div class="gram-hdr" style="background:linear-gradient(135deg,#00BCD4,#4DD0E1)"><h3>📈 Komparativ &amp; Superlativ</h3><p>การเปรียบเทียบ: groß → größer → am größten</p></div>
+    <div class="gram-body">
+      <table class="gtbl">
+        <thead><tr><th>Positiv</th><th>Komparativ</th><th>Superlativ</th><th>ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><td>groß</td><td>größ<span class="hl">er</span></td><td>am größt<span class="hl">en</span></td><td>ใหญ่</td></tr>
+          <tr><td>klein</td><td>klein<span class="hl">er</span></td><td>am kleinst<span class="hl">en</span></td><td>เล็ก</td></tr>
+          <tr><td>gut</td><td><span class="hl">besser</span></td><td>am <span class="hl">besten</span></td><td>ดี (ไม่สม่ำเสมอ!)</td></tr>
+          <tr><td>viel</td><td><span class="hl">mehr</span></td><td>am <span class="hl">meisten</span></td><td>มาก (ไม่สม่ำเสมอ!)</td></tr>
+          <tr><td>gern</td><td><span class="hl">lieber</span></td><td>am <span class="hl">liebsten</span></td><td>ชอบ (ไม่สม่ำเสมอ!)</td></tr>
+        </tbody>
+      </table>
+      <div class="ex">
+        ✅ Hamburg ist <span class="hl">größer als</span> Bremen. (ฮัมบูร์กใหญ่กว่าเบรเมน)<br>
+        ✅ Berlin ist die <span class="hl">größte</span> Stadt in Deutschland.<br>
+        ✅ Ich mag Kaffee, aber ich trinke <span class="hl">lieber</span> Tee.
+      </div>
+    </div>
+  </div>
+
+  <!-- Perfekt -->
+  <div class="gram-card">
+    <div class="gram-hdr" style="background:linear-gradient(135deg,#E91E63,#F06292)"><h3>⏰ Perfekt</h3><p>อดีตกาล: haben/sein + Partizip II</p></div>
+    <div class="gram-body">
+      <p class="gram-note"><b>สร้าง Partizip II อย่างไร:</b></p>
+      <table class="gtbl">
+        <thead><tr><th>ประเภท</th><th>Infinitiv</th><th>Partizip II</th><th>ตัวอย่าง Perfekt</th></tr></thead>
+        <tbody>
+          <tr><td>ปกติ</td><td>machen</td><td>ge<span class="hl">macht</span></td><td>Ich habe gemacht.</td></tr>
+          <tr><td>ปกติ (-t/-d)</td><td>arbeiten</td><td>ge<span class="hl">arbeitet</span></td><td>Er hat gearbeitet.</td></tr>
+          <tr><td>ไม่สม่ำเสมอ</td><td>kommen</td><td>ge<span class="hl">kommen</span></td><td>Sie ist gekommen.</td></tr>
+          <tr><td>ไม่สม่ำเสมอ</td><td>gehen</td><td>ge<span class="hl">gangen</span></td><td>Wir sind gegangen.</td></tr>
+          <tr><td>แยกได้ (trennbar)</td><td>einziehen</td><td>ein<span class="hl">ge</span>zogen</td><td>Er ist eingezogen.</td></tr>
+          <tr><td>-ieren</td><td>studieren</td><td>studier<span class="hl">t</span></td><td>Sie hat studiert.</td></tr>
+          <tr><td>sein</td><td>sein</td><td>ge<span class="hl">wesen</span></td><td>Ich bin in Berlin gewesen.</td></tr>
+          <tr><td>haben</td><td>haben</td><td>ge<span class="hl">habt</span></td><td>Er hat Zeit gehabt.</td></tr>
+        </tbody>
+      </table>
+      <p class="gram-note" style="margin-top:12px"><b>haben หรือ sein?</b></p>
+      <table class="gtbl">
+        <thead><tr><th>haben + P.II</th><th>sein + P.II</th></tr></thead>
+        <tbody>
+          <tr><td>คำกริยาส่วนใหญ่<br><small>machen, kaufen, essen, arbeiten, suchen...</small></td><td>Bewegungsverben (เคลื่อนที่ A→B)<br><small>gehen, fahren, kommen, fliegen, laufen</small><br>Zustandsänderung<br><small>werden, wachsen</small><br>sein, bleiben</td></tr>
+        </tbody>
+      </table>
+      <div class="ex">
+        ✅ Ich <span class="hl">habe</span> heute viel <b>gearbeitet</b>. (ทำงานมาก)<br>
+        ✅ Wir <span class="hl">haben</span> eine WG <b>gesucht</b>. (หา WG)<br>
+        ✅ Sie <span class="hl">ist</span> nach Hamburg <b>gefahren</b>. (เดินทางไปฮัมบูร์ก)<br>
+        ✅ Er <span class="hl">ist</span> um 9 Uhr <b>gekommen</b>. (มาตอน 9 โมง)<br>
+        ✅ Ich <span class="hl">bin</span> letzte Woche <b>eingezogen</b>. (ย้ายเข้ามาเมื่ออาทิตย์ที่แล้ว)
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalpronomen -->
+  <div class="gram-card">
+    <div class="gram-hdr" style="background:linear-gradient(135deg,#3F51B5,#7986CB)"><h3>👤 Personalpronomen</h3><p>สรรพนามบุคคล – ich, du, er/sie/es, wir...</p></div>
+    <div class="gram-body">
+      <table class="gtbl">
+        <thead><tr><th>Person</th><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th></tr></thead>
+        <tbody>
+          <tr><td>1. Sg.</td><td>ich</td><td>mich</td><td>mir</td></tr>
+          <tr><td>2. Sg.</td><td>du</td><td>dich</td><td>dir</td></tr>
+          <tr><td>3. Sg. m.</td><td><span class="hl">er</span></td><td>ihn</td><td>ihm</td></tr>
+          <tr><td>3. Sg. f.</td><td><span class="hl2">sie</span></td><td>sie</td><td>ihr</td></tr>
+          <tr><td>3. Sg. n.</td><td><span class="hl3">es</span></td><td>es</td><td>ihm</td></tr>
+          <tr><td>1. Pl.</td><td>wir</td><td>uns</td><td>uns</td></tr>
+          <tr><td>2. Pl.</td><td>ihr</td><td>euch</td><td>euch</td></tr>
+          <tr><td>3. Pl./Sie</td><td>sie/Sie</td><td>sie/Sie</td><td>ihnen/Ihnen</td></tr>
+        </tbody>
+      </table>
+      <div class="ex">
+        ✅ Wie heißt <b>der</b> Berg? – <span class="hl">Er</span> heißt Zugspitze. (maskulin → er)<br>
+        ✅ Wie heißt <b>die</b> Stadt? – <span class="hl2">Sie</span> heißt Hamburg. (feminin → sie)<br>
+        ✅ Wie heißt <b>das</b> Dorf? – <span class="hl3">Es</span> heißt Blankenese. (neutrum → es)<br>
+        ✅ Ich vermisse <b>dich</b>! = ฉันคิดถึงคุณ! (dich = Akkusativ)<br>
+        ✅ Kannst du <b>mir</b> helfen? = ช่วยฉันได้ไหม? (mir = Dativ)
+      </div>
+    </div>
+  </div>
+
+  <!-- Satzstellung / Vorfeld -->
+  <div class="gram-card">
+    <div class="gram-hdr" style="background:linear-gradient(135deg,#FF5722,#FF8A65)"><h3>📍 Satzstellung: Das Vorfeld</h3><p>ลำดับคำในประโยค – กริยาต้องอยู่ Position 2 เสมอ!</p></div>
+    <div class="gram-body">
+      <p class="gram-note">ในภาษาเยอรมัน กริยาหลักต้องอยู่ <b>Position 2 เสมอ</b> (V2-Regel)</p>
+      <table class="gtbl">
+        <thead><tr><th>Position 1 (Vorfeld)</th><th>Position 2 (Verb)</th><th>Position 3+ (Rest)</th></tr></thead>
+        <tbody>
+          <tr><td>Ich</td><td>wohne</td><td>in Hamburg.</td></tr>
+          <tr><td>In Hamburg</td><td>wohne</td><td>ich. (Inversion!)</td></tr>
+          <tr><td>Morgen</td><td>fahre</td><td>ich nach Berlin.</td></tr>
+          <tr><td>Deshalb</td><td>bin</td><td>ich müde. (Inversion!)</td></tr>
+          <tr><td>Heute</td><td>arbeite</td><td>ich von zuhause.</td></tr>
+        </tbody>
+      </table>
+      <div class="ex">
+        ⚠️ <b>Inversion:</b> ถ้า Position 1 ไม่ใช่ประธาน ต้องสลับ Verb-Subjekt!<br><br>
+        ✅ Heute <b>fahre ich</b> nach Berlin.<br>
+        ✅ Deshalb <b>bin ich</b> müde.<br>
+        ❌ Heute ich fahre → ผิด! (Verb ต้องอยู่ Position 2)<br>
+        ❌ Deshalb ich bin → ผิด! (ต้องมี inversion: bin ich)
+      </div>
+    </div>
+  </div>
+
+</div><!-- /gram-grid -->
+  <div style="height:20px"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     ÜBUNGEN PAGE
+══════════════════════════════════════════════════════ -->
+<div id="pg-uebungen" class="page">
+  <div class="hdr" style="background:linear-gradient(135deg,#FF5722,#FF8A65)"><h1>✏️ Übungen</h1><p>แบบฝึกหัดจากหนังสือ Kapitel 3–5</p></div>
+<div class="ueb-grid">
+  <!-- EX 1: Lückentext -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('lt')">
+      <div class="ex-hdr-ico">📧</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">E-Mail Lückentext (Kapitel 3)</div>
+        <div class="ex-hdr-sub">เลือกคำจาก Word Bank เพื่อเติมช่องว่างในอีเมล</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-lt">▼</div>
+    </div>
+    <div class="ex-body" id="ex-lt">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">คลิกคำจาก Word Bank → เติมช่องว่าง · คลิกช่องว่างที่เติมแล้ว → คืนคำ</p>
+      <div class="word-bank" id="lt-bank"></div>
+      <div class="lt-text">Hallo Sara,
+
+wie geht es dir? Ich habe deine Nachricht bekommen – das ist ja <span class="gap" id="lt-g0" onclick="ltRemove(0)">___</span>! Du hast eine neue Wohnung in München gefunden?
+
+Ich finde es <span class="gap" id="lt-g1" onclick="ltRemove(1)">___</span>, dass du ausziehst. Die WG ist ohne dich <span class="gap" id="lt-g2" onclick="ltRemove(2)">___</span>. Ich vermisse dich <span class="gap" id="lt-g3" onclick="ltRemove(3)">___</span> sehr.
+
+<span class="gap" id="lt-g4" onclick="ltRemove(4)">___</span> kann ich dieses Wochenende nicht kommen – ich muss für die Prüfung lernen. Aber München ist nicht so <span class="gap" id="lt-g5" onclick="ltRemove(5)">___</span> von Nürnberg!
+
+Viele Grüße,
+Maja</div>
+      <button class="ex-check-btn" onclick="checkLT()">✅ Überprüfen</button>
+      <div class="ex-result" id="lt-result"></div>
+      <button class="ex-reset-btn" onclick="initLT()" style="margin-top:8px">🔄 Neu starten</button>
+    </div>
+  </div>
+
+  <!-- EX 2: Gegenteil -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('gt')">
+      <div class="ex-hdr-ico">🔄</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Gegenteil-Paare (Kapitel 3)</div>
+        <div class="ex-hdr-sub">คลิกคำจากซ้าย → คลิกคำตรงข้ามจากขวา</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-gt">▼</div>
+    </div>
+    <div class="ex-body" id="ex-gt">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:4px">เลือกคำจากคอลัมน์ซ้าย จากนั้นเลือกคำตรงข้ามจากคอลัมน์ขวา</p>
+      <div class="match-grid">
+        <div class="match-col" id="gt-left"></div>
+        <div class="match-col" id="gt-right"></div>
+      </div>
+      <div class="ex-result" id="gt-result"></div>
+      <button class="ex-reset-btn" onclick="initGT()">🔄 Neu starten</button>
+    </div>
+  </div>
+
+  <!-- EX 3: Was passt nicht -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('oo')">
+      <div class="ex-hdr-ico">❌</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Was passt nicht? (Kapitel 3–4)</div>
+        <div class="ex-hdr-sub">คลิกคำที่ไม่เข้าพวกในแต่ละกลุ่ม</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-oo">▼</div>
+    </div>
+    <div class="ex-body" id="ex-oo">
+      <div id="oo-groups"></div>
+      <div class="ex-result" id="oo-result"></div>
+      <button class="ex-reset-btn" onclick="initOO()">🔄 Neu starten</button>
+    </div>
+  </div>
+
+  <!-- EX 4: weil / deshalb -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('wd')">
+      <div class="ex-hdr-ico">🔗</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">weil / deshalb – Satzverbindung (Kap. 4)</div>
+        <div class="ex-hdr-sub">เลือกประโยคที่ถูกต้องจากตัวเลือก</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-wd">▼</div>
+    </div>
+    <div class="ex-body" id="ex-wd">
+      <div id="wd-questions"></div>
+      <div class="ex-result" id="wd-result"></div>
+    </div>
+  </div>
+
+  <!-- EX 5: Internationale Wörter -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('iw')">
+      <div class="ex-hdr-ico">🌍</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Internationale Wörter (Kapitel 4)</div>
+        <div class="ex-hdr-sub">จับคู่คำทับศัพท์กับความหมาย</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-iw">▼</div>
+    </div>
+    <div class="ex-body" id="ex-iw">
+      <div class="match-grid">
+        <div class="match-col" id="iw-left"></div>
+        <div class="match-col" id="iw-right"></div>
+      </div>
+      <div class="ex-result" id="iw-result"></div>
+      <button class="ex-reset-btn" onclick="initIW()">🔄 Neu starten</button>
+    </div>
+  </div>
+
+  <!-- EX 6: Steckbrief -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('sb')">
+      <div class="ex-hdr-ico">📋</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Steckbrief ausfüllen (Prüfungstraining)</div>
+        <div class="ex-hdr-sub">อ่านข้อความแล้วกรอกแบบฟอร์ม</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-sb">▼</div>
+    </div>
+    <div class="ex-body" id="ex-sb">
+      <div class="sb-text-box">
+        Hallo! Ich heiße <b>Katharina Jacobi</b>. Ich bin am <b>3. Mai 1985</b> in <b>Hamburg</b> geboren. Ich wohne jetzt in der <b>Alsterstraße 12</b>, <b>20099 Hamburg</b>. Ich arbeite als <b>Grafikdesignerin</b>. Ich bin <b>Deutsche</b> und meine Muttersprache ist <b>Deutsch</b>. Ich spreche auch <b>Englisch</b> und <b>Französisch</b>.
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">กรอกข้อมูลจากข้อความข้างต้นลงในแบบฟอร์ม:</p>
+      <div class="sb-form">
+        <div class="sb-field"><label>Anrede</label><input id="sb-anrede" placeholder="Herr / Frau"></div>
+        <div class="sb-field"><label>Vorname</label><input id="sb-vorname" placeholder="ชื่อ"></div>
+        <div class="sb-field"><label>Nachname</label><input id="sb-nachname" placeholder="นามสกุล"></div>
+        <div class="sb-field"><label>Geburtsdatum</label><input id="sb-datum" placeholder="TT.MM.JJJJ"></div>
+        <div class="sb-field"><label>Geburtsort</label><input id="sb-geburtsort" placeholder="เมืองเกิด"></div>
+        <div class="sb-field"><label>Beruf / Tätigkeit</label><input id="sb-beruf" placeholder="อาชีพ"></div>
+        <div class="sb-field"><label>Straße + Nr.</label><input id="sb-strasse" placeholder="ที่อยู่"></div>
+        <div class="sb-field"><label>PLZ</label><input id="sb-plz" placeholder="รหัสไปรษณีย์"></div>
+        <div class="sb-field"><label>Wohnort</label><input id="sb-wohnort" placeholder="เมืองที่อยู่"></div>
+        <div class="sb-field"><label>Nationalität</label><input id="sb-nationalitaet" placeholder="สัญชาติ"></div>
+        <div class="sb-field" style="grid-column:1/-1"><label>Sprachen</label><input id="sb-sprachen" placeholder="ภาษาที่พูดได้ (คั่นด้วยจุลภาค)"></div>
+      </div>
+      <button class="ex-check-btn" onclick="checkSB()">✅ Überprüfen</button>
+      <div class="ex-result" id="sb-result"></div>
+      <button class="ex-reset-btn" onclick="resetSB()">🔄 Neu starten</button>
+    </div>
+  </div>
+
+  <!-- EX 7: Artikel-Ergänzung -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('ar')">
+      <div class="ex-hdr-ico">🔵</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Artikel-Ergänzung: der/die/das/den (Kap. 3)</div>
+        <div class="ex-hdr-sub">เลือก Artikel ที่ถูกต้อง – Nominativ, Akkusativ, Dativ</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-ar">▼</div>
+    </div>
+    <div class="ex-body" id="ex-ar">
+      <div id="ar-questions"></div>
+      <div class="ex-result" id="ar-result"></div>
+    </div>
+  </div>
+
+  <!-- EX 8: Pronomen-Substitution -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('pr')">
+      <div class="ex-hdr-ico">👤</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Pronomen-Substitution (Kap. 3)</div>
+        <div class="ex-hdr-sub">แทนที่คำนามด้วยสรรพนาม er / sie / es / ihn / mir...</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-pr">▼</div>
+    </div>
+    <div class="ex-body" id="ex-pr">
+      <div id="pr-questions"></div>
+      <div class="ex-result" id="pr-result"></div>
+    </div>
+  </div>
+
+  <!-- EX 9: Plural-Übung -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('pl')">
+      <div class="ex-hdr-ico">📊</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Plural-Übung: Natur &amp; Wohnen (Kap. 3)</div>
+        <div class="ex-hdr-sub">เลือกรูปพหูพจน์ที่ถูกต้องของคำนาม</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-pl">▼</div>
+    </div>
+    <div class="ex-body" id="ex-pl">
+      <div id="pl-questions"></div>
+      <div class="ex-result" id="pl-result"></div>
+    </div>
+  </div>
+
+  <!-- EX 10: Landschaften -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('la')">
+      <div class="ex-hdr-ico">🏔️</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Landschaften zuordnen (Kap. 3)</div>
+        <div class="ex-hdr-sub">อ่านคำอธิบายแล้วเดาว่าเป็น Landschaft อะไร</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-la">▼</div>
+    </div>
+    <div class="ex-body" id="ex-la">
+      <div id="la-questions"></div>
+      <div class="ex-result" id="la-result"></div>
+    </div>
+  </div>
+
+  <!-- EX 11: Wasserstadt Hamburg -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('ws')">
+      <div class="ex-hdr-ico">🏛️</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Lesetext: Die Wasserstadt Hamburg (Kap. 4)</div>
+        <div class="ex-hdr-sub">อ่านข้อความ → ตอบคำถาม – ฝึกแบบ Lesen ในข้อสอบ</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-ws">▼</div>
+    </div>
+    <div class="ex-body" id="ex-ws">
+      <div class="sb-text-box" style="border-color:var(--p)">
+        <b>Die Wasserstadt Hamburg</b><br><br>
+        Hamburg ist bekannt als Wasserstadt. Die Elbe, die Alster und viele Kanäle – die sogenannten Fleete – machen Hamburg zu einer besonderen Stadt. Der <b>Fischmarkt</b> am Hafen ist jeden Sonntag früh morgens geöffnet – manchmal schon um 5 Uhr!<br><br>
+        Die <b>Speicherstadt</b> ist UNESCO-Weltkulturerbe. Sie war früher ein Lagerhaus für Gewürze, Kaffee und Teppiche. Heute sind dort Museen, Büros und das berühmte Miniatur Wunderland.<br><br>
+        Die <b>Elbphilharmonie</b> ist ein modernes Konzerthaus auf einem alten Speicher direkt am Hafen. Sie wurde 2017 eröffnet und ist jetzt eines der bekanntesten Gebäude in Deutschland.
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">ตอบคำถามจากข้อความข้างต้น:</p>
+      <div id="ws-questions"></div>
+      <div class="ex-result" id="ws-result"></div>
+    </div>
+  </div>
+
+  <!-- EX 12: Das Vorfeld -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('vf')">
+      <div class="ex-hdr-ico">📍</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Das Vorfeld – Satzstellung (Kap. 4)</div>
+        <div class="ex-hdr-sub">เลือกประโยคที่มีลำดับคำถูกต้อง (V2-Regel)</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-vf">▼</div>
+    </div>
+    <div class="ex-body" id="ex-vf">
+      <div id="vf-questions"></div>
+      <div class="ex-result" id="vf-result"></div>
+    </div>
+  </div>
+
+  <!-- EX 13: Nomen oder Adjektiv? -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('na')">
+      <div class="ex-hdr-ico">🏷️</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Nomen oder Adjektiv? (Kap. 3–4)</div>
+        <div class="ex-hdr-sub">คลิกคำ → เลือก Nomen หรือ Adjektiv → จัดเข้าหมวด</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-na">▼</div>
+    </div>
+    <div class="ex-body" id="ex-na">
+      <div id="na-content"></div>
+      <div class="ex-result" id="na-result"></div>
+    </div>
+  </div>
+
+  <!-- EX 14: Freizeit Verb einsetzen -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('fz')">
+      <div class="ex-hdr-ico">⚽</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Freizeit: Welches Verb passt? (Kap. 5)</div>
+        <div class="ex-hdr-sub">spielen / machen / gehen / treiben – เติมกริยาที่ถูกต้อง</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-fz">▼</div>
+    </div>
+    <div class="ex-body" id="ex-fz">
+      <div id="fz-questions"></div>
+      <div class="ex-result" id="fz-result"></div>
+    </div>
+  </div>
+
+  <!-- EX 15: Prüfungstraining Lesen -->
+  <div class="ex-card">
+    <div class="ex-hdr" onclick="toggleEx('pt')">
+      <div class="ex-hdr-ico">📝</div>
+      <div class="ex-hdr-info">
+        <div class="ex-hdr-title">Prüfungstraining: Lesen (Kap. 3–5)</div>
+        <div class="ex-hdr-sub">ฝึกอ่านแบบข้อสอบ A2 จริง – เลือก a / b / c</div>
+      </div>
+      <div class="ex-hdr-arr" id="arr-pt">▼</div>
+    </div>
+    <div class="ex-body" id="ex-pt">
+      <div class="sb-text-box" style="border-color:var(--s)">
+        <b>Anzeige: Zimmer in WG frei!</b><br><br>
+        Wir suchen eine neue Mitbewohnerin oder einen neuen Mitbewohner. Das Zimmer ist <b>18 m²</b> groß, hell und ruhig. Die WG hat 3 Zimmer, eine große Küche und ein Badezimmer. Wir haben auch einen <b>Balkon</b> mit Blick auf den Park. Die Miete beträgt <b>450 Euro warm</b> (inklusive Nebenkosten). Die WG liegt im <b>Zentrum</b>, nur 5 Minuten zu Fuß vom Hauptbahnhof. Wir sind 2 Studentinnen (22 und 25 Jahre alt). Kontakt: <u>wg-hamburg@mail.de</u>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px"><b>Aufgabe:</b> Welche Antwort (a, b oder c) ist richtig?</p>
+      <div id="pt-questions"></div>
+      <div class="ex-result" id="pt-result"></div>
+    </div>
+  </div>
+
+</div><!-- /ueb-grid -->
+  <div style="height:20px"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     BOTTOM NAV
+══════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <button class="nav-btn active" id="nb-home" onclick="nav('home')"><span class="nav-ico">🏠</span><span>หน้าหลัก</span></button>
+  <button class="nav-btn" id="nb-quiz" onclick="nav('quiz')"><span class="nav-ico">🎯</span><span>Quiz</span></button>
+  <button class="nav-btn" id="nb-vocab" onclick="nav('vocab')"><span class="nav-ico">📖</span><span>คำศัพท์</span></button>
+  <button class="nav-btn" id="nb-grammar" onclick="nav('grammar')"><span class="nav-ico">📐</span><span>ไวยากรณ์</span></button>
+  <button class="nav-btn" id="nb-uebungen" onclick="nav('uebungen')"><span class="nav-ico">✏️</span><span>Übungen</span></button>
+</nav>
+
+<script>
+// ═══════════════════════════════════════════════════
+// VOCAB DATA
+// ═══════════════════════════════════════════════════
+const VOCAB = [
+  // Wohnen
+  {de:'die Wohngemeinschaft (WG)',ph:'vohn-ge-mayn-shaft',th:'บ้านเช่าร่วม / แฟลตแชร์',cat:'wohnen'},
+  {de:'der Mitbewohner / die Mitbewohnerin',ph:'mit-be-voh-ner',th:'เพื่อนร่วมบ้าน',cat:'wohnen'},
+  {de:'die Miete',ph:'mee-te',th:'ค่าเช่า',cat:'wohnen'},
+  {de:'der Balkon',ph:'bal-kohn',th:'ระเบียง',cat:'wohnen'},
+  {de:'die Küche',ph:'küü-çe',th:'ห้องครัว',cat:'wohnen'},
+  {de:'das Bad / das Badezimmer',ph:'baad / baa-de-tsim-mer',th:'ห้องน้ำ',cat:'wohnen'},
+  {de:'das Wohnzimmer',ph:'vohn-tsim-mer',th:'ห้องนั่งเล่น',cat:'wohnen'},
+  {de:'das Schlafzimmer',ph:'shlaaf-tsim-mer',th:'ห้องนอน',cat:'wohnen'},
+  {de:'gemütlich',ph:'ge-müüt-liç',th:'อบอุ่น / น่าสบาย / cozy',cat:'wohnen'},
+  {de:'der Nachbar / die Nachbarin',ph:'naach-bar',th:'เพื่อนบ้าน',cat:'wohnen'},
+  {de:'einziehen',ph:'ayn-tsee-en',th:'ย้ายเข้า (อพาร์ทเมนท์)',cat:'wohnen'},
+  {de:'ausziehen',ph:'ows-tsee-en',th:'ย้ายออก',cat:'wohnen'},
+  {de:'die Wohnung',ph:'voh-nung',th:'อพาร์ทเมนท์ / ที่พัก',cat:'wohnen'},
+  // Arbeit
+  {de:'die Arbeit',ph:'ar-bayt',th:'งาน / การทำงาน',cat:'arbeit'},
+  {de:'der Beruf',ph:'be-roof',th:'อาชีพ',cat:'arbeit'},
+  {de:'das Büro',ph:'büü-ro',th:'สำนักงาน / ออฟฟิศ',cat:'arbeit'},
+  {de:'der Kollege / die Kollegin',ph:'ko-le-ge',th:'เพื่อนร่วมงาน',cat:'arbeit'},
+  {de:'der Termin',ph:'ter-meen',th:'นัดหมาย',cat:'arbeit'},
+  {de:'die Aufgabe',ph:'owf-ga-be',th:'งาน / ภาระหน้าที่',cat:'arbeit'},
+  {de:'das Meeting / die Besprechung',ph:'mee-ting',th:'การประชุม',cat:'arbeit'},
+  {de:'der Chef / die Chefin',ph:'shef',th:'หัวหน้า / บอส',cat:'arbeit'},
+  {de:'kündigen',ph:'küün-di-gen',th:'ลาออก / บอกเลิกสัญญา',cat:'arbeit'},
+  {de:'sich bewerben',ph:'be-ver-ben',th:'สมัครงาน',cat:'arbeit'},
+  {de:'das Gehalt',ph:'ge-halt',th:'เงินเดือน',cat:'arbeit'},
+  {de:'die Stelle',ph:'shte-le',th:'ตำแหน่งงาน',cat:'arbeit'},
+  {de:'erledigen',ph:'er-le-di-gen',th:'ทำให้เสร็จ / จัดการ',cat:'arbeit'},
+  // Freizeit
+  {de:'die Freizeit',ph:'fray-tsayt',th:'เวลาว่าง',cat:'freizeit'},
+  {de:'das Hobby',ph:'ho-bi',th:'งานอดิเรก',cat:'freizeit'},
+  {de:'der Ausflug',ph:'ows-flook',th:'การเดินทางระยะสั้น / ทริปเที่ยว',cat:'freizeit'},
+  {de:'der Urlaub',ph:'oor-lowp',th:'วันหยุดพักร้อน',cat:'freizeit'},
+  {de:'der Spaß',ph:'shpaas',th:'ความสนุก',cat:'freizeit'},
+  {de:'sich treffen',ph:'tre-fen',th:'พบปะกัน',cat:'freizeit'},
+  {de:'Sport treiben / machen',ph:'shport',th:'เล่นกีฬา',cat:'freizeit'},
+  // Natur / Landschaft
+  {de:'der Berg',ph:'berk',th:'ภูเขา',cat:'natur'},
+  {de:'der See',ph:'ze',th:'ทะเลสาบ',cat:'natur'},
+  {de:'der Wald',ph:'valt',th:'ป่า',cat:'natur'},
+  {de:'der Fluss',ph:'floos',th:'แม่น้ำ',cat:'natur'},
+  {de:'das Meer',ph:'meer',th:'ทะเล',cat:'natur'},
+  {de:'die Wiese',ph:'vee-ze',th:'ทุ่งหญ้า',cat:'natur'},
+  {de:'die Küste',ph:'küüs-te',th:'ชายฝั่ง',cat:'natur'},
+  {de:'das Tal',ph:'taal',th:'หุบเขา / หุบเขาแคบ',cat:'natur'},
+  {de:'das Gebirge',ph:'ge-bir-ge',th:'เทือกเขา',cat:'natur'},
+  {de:'die Stadt',ph:'shtat',th:'เมือง',cat:'natur'},
+  {de:'das Dorf',ph:'dorf',th:'หมู่บ้าน',cat:'natur'},
+  // Adjektive
+  {de:'groß / klein',ph:'grohs / klayn',th:'ใหญ่ / เล็ก',cat:'adj'},
+  {de:'laut / leise',ph:'lowt / lay-ze',th:'เสียงดัง / เงียบ',cat:'adj'},
+  {de:'hell / dunkel',ph:'hel / doon-kel',th:'สว่าง / มืด',cat:'adj'},
+  {de:'teuer / günstig',ph:'toy-er / güüns-tiç',th:'แพง / ถูก / ราคาดี',cat:'adj'},
+  {de:'modern / altmodisch',ph:'mo-dern / alt-mo-dish',th:'ทันสมัย / โบราณ',cat:'adj'},
+  {de:'toll',ph:'tol',th:'ยอดเยี่ยม! เจ๋งมาก!',cat:'adj'},
+  {de:'schade',ph:'shaa-de',th:'น่าเสียดาย',cat:'adj'},
+  {de:'leider',ph:'lay-der',th:'น่าเสียดาย / อนิจจา (แสดงความเสียใจ)',cat:'adj'},
+  {de:'komisch',ph:'ko-mish',th:'แปลก / ตลก',cat:'adj'},
+  {de:'wichtig',ph:'viç-tiç',th:'สำคัญ',cat:'adj'},
+  {de:'ruhig',ph:'roo-iç',th:'เงียบสงบ / สงบ',cat:'adj'},
+  // Misc
+  {de:'der Vorname',ph:'for-naa-me',th:'ชื่อ (ชื่อแรก)',cat:'misc'},
+  {de:'der Nachname / Familienname',ph:'naach-naa-me',th:'นามสกุล',cat:'misc'},
+  {de:'das Geburtsdatum',ph:'ge-burts-daa-tum',th:'วันเกิด',cat:'misc'},
+  {de:'die Adresse',ph:'a-dre-se',th:'ที่อยู่',cat:'misc'},
+  {de:'der Hafen',ph:'haa-fen',th:'ท่าเรือ',cat:'misc'},
+  {de:'die Speicherstadt',ph:'shpay-çer-shtat',th:'ย่านโกดังประวัติศาสตร์ฮัมบูร์ก (UNESCO)',cat:'misc'},
+  {de:'das Jobcoaching',ph:'djob-ko-ching',th:'การฝึกอาชีพ / คำปรึกษางาน',cat:'misc'},
+  // Internationale Wörter (Kap 04)
+  {de:'der Computer',ph:'kom-pyu-ter',th:'คอมพิวเตอร์',cat:'intl'},
+  {de:'der Laptop',ph:'lep-top',th:'โน้ตบุ๊ก / แล็ปท็อป',cat:'intl'},
+  {de:'das Internet',ph:'in-ter-net',th:'อินเทอร์เน็ต',cat:'intl'},
+  {de:'die E-Mail',ph:'ee-mayl',th:'อีเมล',cat:'intl'},
+  {de:'das Team',ph:'tiim',th:'ทีม',cat:'intl'},
+  {de:'der Blog',ph:'blok',th:'บล็อก (บันทึกออนไลน์)',cat:'intl'},
+  {de:'der Manager / die Managerin',ph:'me-ne-dschur',th:'ผู้จัดการ',cat:'intl'},
+  {de:'die Karriere',ph:'ka-rie-re',th:'เส้นทางอาชีพ / ความก้าวหน้า',cat:'intl'},
+  {de:'der Stress',ph:'shtres',th:'ความเครียด / ความกดดัน',cat:'intl'},
+  {de:'das Training',ph:'treh-ning',th:'การฝึกซ้อม / การฝึกอบรม',cat:'intl'},
+  {de:'die Firma',ph:'fir-ma',th:'บริษัท',cat:'intl'},
+  {de:'das Praktikum',ph:'prak-ti-kum',th:'การฝึกงาน / internship',cat:'intl'},
+  // Hamburg Sehenswürdigkeiten
+  {de:'die Elbphilharmonie',ph:'elp-fil-har-mo-nie',th:'หอแสดงดนตรีเอลบ์ฟิลฮาร์โมนี (ฮัมบูร์ก)',cat:'misc'},
+  {de:'der Fischmarkt',ph:'fish-markt',th:'ตลาดปลา (ฮัมบูร์ก)',cat:'misc'},
+  {de:'die Alster',ph:'als-ter',th:'ทะเลสาบอัลสเตอร์ในใจกลางฮัมบูร์ก',cat:'misc'},
+];
+
+// ═══════════════════════════════════════════════════
+// QUIZ DATA – extracted from Momente A2.1 Kap.3-5
+// ═══════════════════════════════════════════════════
+const QS = [
+  // ── WG & WOHNEN ──────────────────────────────────
+  {cat:'wohnen',q:'Was bedeutet "WG"?',
+   ctx:'Ich wohne in einer WG mit drei Mitbewohnern in Hamburg.',
+   opts:['Wohngemeinschaft','Wohngebäude','Wohngruppe','Wohngelände'],ans:0,
+   exp:'WG = Wohngemeinschaft (วอน-เก-ไมน์-ชาฟท์) = บ้านเช่าร่วม หลายคนอยู่ด้วยกัน แชร์ค่าเช่าและค่าใช้จ่าย เป็นเรื่องปกติมากในเยอรมนีโดยเฉพาะในหมู่นักศึกษา',ico:'🏠'},
+
+  {cat:'wohnen',q:'Was ist das Gegenteil (ตรงข้าม) von "laut"?',
+   opts:['leise','klein','dunkel','günstig'],ans:0,
+   exp:'laut (เสียงดัง) ↔ leise (เงียบ)\nคู่ตรงข้ามที่สำคัญในบทที่ 3:\n• groß ↔ klein (ใหญ่/เล็ก)\n• hell ↔ dunkel (สว่าง/มืด)\n• modern ↔ altmodisch (ทันสมัย/โบราณ)\n• teuer ↔ günstig (แพง/ถูก)',ico:'🔇'},
+
+  {cat:'wohnen',q:'Welcher Artikel hat "Zimmer"?',
+   opts:['das Zimmer','der Zimmer','die Zimmer','den Zimmer'],ans:0,
+   exp:'das Zimmer = ห้อง (เพศกลาง / neutrum)\nคำในบ้านที่ต้องจำ:\n• das Zimmer (ห้อง)\n• das Bad (ห้องน้ำ)\n• das Wohnzimmer (ห้องนั่งเล่น)\n• die Küche (ห้องครัว) – feminin!\n• der Balkon (ระเบียง) – maskulin!',ico:'🚪'},
+
+  {cat:'wohnen',q:'Ergänzen Sie: Das finde ich ___! (แสดงความชื่นชอบมาก)',
+   opts:['toll!','schade!','leider!','komisch!'],ans:0,
+   exp:'toll = ยอดเยี่ยม! เจ๋ง! (บวกมาก)\nschade = น่าเสียดาย (ลบเล็กน้อย)\nleider = น่าเสียดาย / อนิจจา (ลบ ใช้เมื่อขอโทษหรือเสียใจ)\nkomisch = แปลก (กลางๆ หรือแปลกใจ)\n\nตัวอย่าง: "Toll! Das Zimmer ist so schön!" = ยอดมาก! ห้องสวยมากเลย!',ico:'😍'},
+
+  {cat:'wohnen',q:'Was bezahlt man jeden Monat für die Wohnung?',
+   opts:['die Miete','der Balkon','das Zimmer','die Küche'],ans:0,
+   exp:'die Miete = ค่าเช่า (จ่ายทุกเดือน)\nmieten = เช่า (กริยา)\nder Vermieter = เจ้าของบ้าน (ผู้ให้เช่า)\nder Mieter = ผู้เช่า\n\nตัวอย่าง: Meine Miete ist 800 Euro im Monat. = ค่าเช่าของฉัน 800 ยูโรต่อเดือน',ico:'💰'},
+
+  {cat:'wohnen',q:'Jemand kommt neu in eine Wohnung. Was macht er?',
+   opts:['Er zieht ein.','Er zieht aus.','Er kauft.','Er verkauft.'],ans:0,
+   exp:'einziehen = ย้ายเข้า (เข้ามาอยู่ในที่พักใหม่)\nausziehen = ย้ายออก\numziehen = ย้ายบ้าน (เปลี่ยนที่อยู่)\n\nจำง่ายๆ:\nein- = เข้า → einziehen (ย้ายเข้า)\naus- = ออก → ausziehen (ย้ายออก)\num- = รอบๆ/เปลี่ยน → umziehen (ย้ายบ้าน)',ico:'📦'},
+
+  {cat:'wohnen',q:'Ergänzen Sie die E-Mail: "Es ist ___, dass du ausziehst. Ich vermisse dich schon jetzt!"',
+   opts:['schade','toll','super','prima'],ans:0,
+   exp:'schade = น่าเสียดาย ใช้เมื่อรู้สึกเสียใจกับสถานการณ์\nDas ist schade! = น่าเสียดายจัง!\nWie schade! = โอ้ น่าเสียดายจริงๆ!\n\nContext: เพื่อนย้ายออกจาก WG → รู้สึกเสียใจ → schade\n"vermissen" = คิดถึง\nIch vermisse dich! = ฉันคิดถึงคุณ!',ico:'😢'},
+
+  {cat:'wohnen',q:'Welcher Artikel? "___ See ist ruhig und schön."',
+   opts:['Der','Die','Das','Den'],ans:0,
+   exp:'der See = ทะเลสาบ (maskulin)\nNominativ maskulin → Der\n\nจำ Landschaft (ภูมิทัศน์):\n• DER Berg, DER See, DER Wald, DER Fluss (ส่วนใหญ่ maskulin)\n• DIE Stadt, DIE Wiese, DIE Küste (feminin)\n• DAS Meer, DAS Tal, DAS Dorf, DAS Gebirge (neutrum)',ico:'🏞️'},
+
+  // ── ARBEIT & BERUF ────────────────────────────────
+  {cat:'arbeit',q:'Was bedeutet "der Termin"?',
+   opts:['นัดหมาย','สำนักงาน','เงินเดือน','เพื่อนร่วมงาน'],ans:0,
+   exp:'der Termin = นัดหมาย\nKombination:\n• einen Termin haben = มีนัด\n• einen Termin machen = นัดหมาย\n• einen Termin verschieben = เลื่อนนัด\n• einen Termin absagen = ยกเลิกนัด\n\nIch habe morgen einen Arzttermin. = ฉันมีนัดหมอพรุ่งนี้',ico:'📅'},
+
+  {cat:'arbeit',q:'Ergänzen Sie: Ich ___ mich um die Stelle als Lehrerin.',
+   opts:['bewerbe','arbeite','kündige','studiere'],ans:0,
+   exp:'sich bewerben = สมัครงาน (กริยาสะท้อนกลับ reflexiv)\nรูปกริยา:\n• ich bewerbe MICH\n• du bewirbst DICH\n• er/sie bewirbt SICH\n\nคำสำคัญ:\ndie Bewerbung = ใบสมัครงาน\nder Lebenslauf = ประวัติย่อ (CV)\ndie Stelle = ตำแหน่งงาน',ico:'📄'},
+
+  {cat:'arbeit',q:'Wer arbeitet zusammen im gleichen Büro?',
+   opts:['Kollegen','Vermieter','Mieter','Mitbewohner'],ans:0,
+   exp:'der Kollege (masc.) / die Kollegin (fem.) = เพื่อนร่วมงาน\ndie Kolleginnen und Kollegen = เพื่อนร่วมงานทั้งหมด\n\nเปรียบเทียบ:\n• Mitbewohner = เพื่อนร่วมบ้าน (WG)\n• Kollege = เพื่อนร่วมงาน (Büro)\n• Nachbar = เพื่อนบ้าน (อาศัยใกล้กัน)',ico:'👫'},
+
+  {cat:'arbeit',q:'Er mag seinen Job nicht mehr. Was macht er?',
+   ctx:'Er hat viel Stress und keine Work-Life-Balance.',
+   opts:['Er kündigt.','Er bewirbt sich.','Er lernt.','Er schläft.'],ans:0,
+   exp:'kündigen = ลาออก / บอกเลิกสัญญา\nEr kündigt = เขาลาออก (เขาเองเป็นคนลาออก)\nDie Firma kündigt ihm = บริษัทไล่เขาออก\nentlassen werden = ถูกไล่ออก\n\nดังนั้น "kündigen" มีสองความหมายขึ้นกับประธาน!',ico:'🚪'},
+
+  {cat:'arbeit',q:'Was bedeutet "das Gehalt"?',
+   opts:['เงินเดือน','สัญญาจ้าง','การประชุม','ชั่วโมงทำงาน'],ans:0,
+   exp:'das Gehalt = เงินเดือน (สำหรับพนักงานประจำ)\nder Lohn = ค่าจ้างรายชั่วโมง/รายวัน (สำหรับคนงาน)\ndie Gehaltserhöhung = การขึ้นเงินเดือน\n\nKomposita:\n• das Monatsgehalt = เงินเดือน\n• das Jahresgehalt = รายได้ต่อปี',ico:'💶'},
+
+  {cat:'arbeit',q:'Welches Wort passt? "Das Jobcoaching hilft Menschen, die eine neue ___ suchen."',
+   opts:['Stelle','Miete','Wohnung','Schule'],ans:0,
+   exp:'die Stelle = ตำแหน่งงาน\neine Stelle suchen = หางาน\neine Stelle finden = หางานได้\neine Stelle bekommen = ได้งาน\neine Stelle antreten = เริ่มงาน\n\nKomposita: die Arbeitsstelle, die Vollzeitstelle (งานเต็มเวลา), die Teilzeitstelle (งานพาร์ทไทม์)',ico:'🔍'},
+
+  {cat:'arbeit',q:'Hamburg ist bekannt für ___ und den Hafen.',
+   opts:['die Speicherstadt','die Berge','den Wald','die Wüste'],ans:0,
+   exp:'die Speicherstadt Hamburg = ย่านโกดังสินค้าประวัติศาสตร์ในฮัมบูร์ก เป็นมรดกโลก UNESCO\nder Speicher = โกดัง/คลังสินค้า\nder Hafen = ท่าเรือ\n\nHamburg เป็นเมืองท่าเรือที่ใหญ่ที่สุดในเยอรมนี ประโยคในหนังสือเรียน: "Deshalb haben wir jetzt sehr viel Arbeit." (Kapitel 4)',ico:'🏛️'},
+
+  // ── GRAMMATIK ─────────────────────────────────────
+  {cat:'grammatik',q:'Welcher Artikel? "___ Berg ist sehr hoch."',
+   opts:['Der','Die','Das','Den'],ans:0,
+   exp:'der Berg = ภูเขา (maskulin)\nNominativ maskulin → Der\n\nจำ 4 Kasus ของ maskulin:\n• Nom.: DER Berg ist hoch.\n• Akk.: Ich sehe DEN Berg.\n• Dat.: Ich fahre zum / zu DEM Berg.\n• Gen.: Die Höhe DES Berges',ico:'⛰️'},
+
+  {cat:'grammatik',q:'"Ich wohne in ___ Stadt." – Welcher Artikel?',
+   opts:['der','die','das','den'],ans:0,
+   exp:'die Stadt = feminin\nหลัง "in" ต้องใช้ Dativ: die → der\n\nกฎ Dativ:\n• der → dem (Ich fahre mit dem Bus)\n• die → der (Ich wohne in der Stadt) ✓\n• das → dem (Ich sitze in dem Park / im Park)\n\nin + Dativ = อยู่ที่ไหน (Wo?)\nin + Akkusativ = ย้ายไปไหน (Wohin?)',ico:'🏙️'},
+
+  {cat:'grammatik',q:'Was ist der Plural von "das Zimmer"?',
+   opts:['die Zimmer','die Zimmers','die Zimmern','die Zimmere'],ans:0,
+   exp:'das Zimmer → die Zimmer (ไม่เปลี่ยนแปลง = gleich)\nคำที่ลงท้าย -er, -el, -en มักจะ Plural = Singular:\n• der Lehrer → die Lehrer\n• das Zimmer → die Zimmer ✓\n• das Fenster → die Fenster\n\nแต่บางคำมี Umlaut: der Vater → die Väter',ico:'🚪'},
+
+  {cat:'grammatik',q:'Welcher Satz ist grammatisch richtig?',
+   opts:[
+     'Ich bin müde, weil ich viel gearbeitet habe.',
+     'Ich bin müde, weil ich habe viel gearbeitet.',
+     'Ich bin müde, deshalb ich bin sehr müde.',
+     'Weil ich müde bin, ich viel gearbeitet habe.'
+   ],ans:0,
+   exp:'กฎทอง: หลัง "weil" กริยาต้องอยู่ท้ายสุดเสมอ!\n\n✅ weil ich viel gearbeitet HABE → habe อยู่ท้าย\n❌ weil ich HABE viel gearbeitet → ผิด!\n\nส่วน "deshalb" ต้องตามด้วย inversion:\n✅ Ich habe viel gearbeitet, deshalb BIN ich müde.\n❌ deshalb ich bin müde → ผิด!',ico:'📝'},
+
+  {cat:'grammatik',q:'Ergänzen Sie: Ich ___ morgen früh aufstehen. (ต้อง / จำเป็น)',
+   opts:['muss','kann','darf','will'],ans:0,
+   exp:'müssen = ต้อง (มีความจำเป็น ไม่มีทางเลือก)\nkönnen = สามารถ (มีความสามารถ)\ndürfen = ได้รับอนุญาต\nwollen = ต้องการ/อยาก\n\nตัวอย่าง:\n• Ich muss arbeiten. (ต้องทำงาน – จำเป็น)\n• Ich kann schwimmen. (ว่ายน้ำได้ – ทำได้)\n• Du darfst hier parken. (จอดรถได้ที่นี่ – ได้รับอนุญาต)',ico:'⏰'},
+
+  {cat:'grammatik',q:'Adjektivendung: "Das ist eine ___e Wohnung." (günstig)',
+   opts:['günstige','günstiger','günstiges','günstigen'],ans:0,
+   exp:'die Wohnung = feminin\nหลัง "eine" (unbestimmter Artikel):\nNominativ feminin → -e\n\nSchema หลัง ein/eine/ein:\n• maskulin Nom.: -ER (ein schöner Berg)\n• feminin Nom./Akk.: -E (eine günstige Wohnung) ✓\n• neutrum Nom./Akk.: -ES (ein großes Zimmer)\n• maskulin Akk.: -EN (einen schönen Berg)',ico:'🏘️'},
+
+  {cat:'grammatik',q:'Was ist der Plural von "die Stadt"?',
+   opts:['die Städte','die Stadten','die Stadtse','die Städten'],ans:0,
+   exp:'die Stadt → die Städte (Umlaut a→ä + -e)\nUmlaut = การเปลี่ยนสระ: a→ä, o→ö, u→ü\n\nตัวอย่าง Umlaut + -e:\n• der Stuhl → die Stühle (เก้าอี้)\n• der Sohn → die Söhne (ลูกชาย)\n• die Hand → die Hände (มือ)\n• die Stadt → die Städte (เมือง) ✓',ico:'🏙️'},
+
+  {cat:'grammatik',q:'Komparativ: Hamburg ist ___ als Bremen. (groß)',
+   opts:['größer','großer','mehr groß','am größten'],ans:0,
+   exp:'Komparativ = การเปรียบเทียบ (มากกว่า)\ngroß → größer → am größten\n\nสร้าง Komparativ: Adjektiv + -er\n• klein → kleiner\n• günstig → günstiger\n• groß → größer (+ Umlaut!)\n\nรูปแบบ: A ist [Komparativ] als B\nHamburg ist GRÖSSER als Bremen. ✓',ico:'📏'},
+
+  {cat:'grammatik',q:'Ergänzen Sie: Sie liest gern, ___ sie Bücher interessant findet.',
+   opts:['weil','deshalb','aber','oder'],ans:0,
+   exp:'"weil" = เพราะว่า (กริยาท้ายประโยค)\n"deshalb" = ดังนั้น (position 1, มี inversion)\n\nตัวอย่าง:\n✅ Sie liest gern, WEIL sie Bücher interessant FINDET. (findet ท้าย)\n✅ Sie findet Bücher interessant, DESHALB LIEST sie gern. (liest หลัง deshalb)\n\nเลือก "weil" เพราะโครงสร้างของประโยคในข้อนี้มีกริยา "findet" อยู่ท้าย',ico:'📚'},
+
+  {cat:'grammatik',q:'"Wie heißt der Komparativ von "gut"?',
+   opts:['besser','guter','mehr gut','am besten'],ans:0,
+   exp:'gut → besser → am besten (ไม่สม่ำเสมอ! ต้องจำ!)\n\nKomparativ ไม่สม่ำเสมอที่สำคัญ:\n• gut → BESSER → am BESTEN (ดี)\n• viel → MEHR → am MEISTEN (มาก)\n• gern → LIEBER → am LIEBSTEN (ชอบ)\n\nตัวอย่าง:\nIch kann besser Deutsch als vorher! (เก่งภาษาเยอรมันขึ้นกว่าเดิม!)',ico:'📈'},
+
+  // ── FREIZEIT & HOBBY ──────────────────────────────
+  {cat:'freizeit',q:'Was bedeutet "einen Ausflug machen"?',
+   opts:['ไปเที่ยวระยะสั้น','ไปพักร้อนยาว','หางาน','ย้ายบ้าน'],ans:0,
+   exp:'der Ausflug = การเดินทางระยะสั้น (ไป-กลับในวันเดียวหรือสองวัน)\nder Urlaub = วันหยุดพักร้อน (หลายวัน)\ndie Reise = การเดินทาง (ทั่วไป)\n\nKombination: einen Ausflug machen = ไปทริปสั้น\nตัวอย่าง: Wir machen einen Ausflug in die Berge! = เราไปเที่ยวภูเขากัน!',ico:'🚗'},
+
+  {cat:'freizeit',q:'"Ach, komm schon! Das macht bestimmt ___!"',
+   opts:['Spaß','Arbeit','Mühe','Probleme'],ans:0,
+   exp:'Spaß machen = สนุก\nDas macht (mir) Spaß! = สนุกมาก!\nViel Spaß! = ขอให้สนุก! (คำอวยพร)\nDas macht keinen Spaß. = ไม่สนุกเลย\n\nบทที่ 5 ชื่อ "Ach, komm schon! Das macht bestimmt Spaß!" = โอ้ มาเถอะ! สนุกแน่นอน!',ico:'🎉'},
+
+  {cat:'freizeit',q:'Was bedeutet "sich treffen"?',
+   opts:['พบปะกัน','เดินทาง','ออกกำลังกาย','พักผ่อน'],ans:0,
+   exp:'sich treffen = พบปะกัน (กริยาสะท้อนกลับ reflexiv)\nรูปกริยา:\n• Wir treffen UNS um 18 Uhr. = เราพบกันตอน 6 โมงเย็น\n• Ich treffe MICH mit Freunden.\n\nKomposita:\ndas Treffen = การพบปะ / การประชุม',ico:'🤝'},
+
+  {cat:'freizeit',q:'Was ist "der Urlaub"?',
+   opts:['วันหยุดพักร้อน','เวลาว่างหลังเลิกงาน','งานอดิเรก','ช่วงกลางคืน'],ans:0,
+   exp:'der Urlaub = วันหยุดพักร้อน (ลาหยุดจากงาน)\ndie Freizeit = เวลาว่างทุกวันหลังเลิกงาน\n\nKombination:\n• in Urlaub fahren = ไปพักร้อน\n• Urlaub nehmen = ลาพักร้อน\n• im Urlaub = ช่วงพักร้อน\n\nIm Urlaub fahren wir nach Thailand! = ช่วงพักร้อนเราไปไทย!',ico:'🌴'},
+
+  {cat:'freizeit',q:'Ergänzen Sie: Am Wochenende ___ wir gern einen Ausflug.',
+   opts:['machen','tun','gehen','fahren'],ans:0,
+   exp:'einen Ausflug MACHEN = เป็นวลีที่ใช้กัน (คือ machen คู่กับ Ausflug เสมอ)\n\nกลุ่มคำกับ machen:\n• Sport MACHEN = เล่นกีฬา\n• Fotos MACHEN = ถ่ายรูป\n• einen Ausflug MACHEN = ไปเที่ยว\n• Urlaub MACHEN = ไปพักร้อน\n• Hausaufgaben MACHEN = ทำการบ้าน',ico:'🗺️'},
+
+  {cat:'freizeit',q:'Wie sagt man: "ฉันชอบอ่านหนังสือมากที่สุด"?',
+   opts:['Ich lese am liebsten.','Ich lese sehr gut.','Ich lese am besten.','Ich lese gern.'],ans:0,
+   exp:'"am liebsten" = ชอบที่สุด (Superlativ von gern)\ngern = ชอบ\nlieber = ชอบมากกว่า\nam liebsten = ชอบที่สุด\n\nตัวอย่าง:\n• Ich lese gern. (ฉันชอบอ่านหนังสือ)\n• Ich lese lieber als fernsehen. (ฉันชอบอ่านมากกว่าดูทีวี)\n• Ich lese am liebsten! (ฉันชอบอ่านที่สุด!) ✓',ico:'📖'},
+
+  // ── PRÜFUNGSTRAINING ──────────────────────────────
+  {cat:'pruefung',q:'Formular ausfüllen: Wo schreiben Sie Ihren Vornamen?',
+   opts:['Im Feld "Vorname"','Im Feld "Nachname"','Im Feld "Adresse"','Im Feld "Datum"'],ans:0,
+   exp:'Vorname = ชื่อ (ชื่อแรก) เช่น Maple\nNachname / Familienname = นามสกุล\n\nในแบบฟอร์มเยอรมัน:\n• Anrede: Herr / Frau\n• Vorname: ชื่อ\n• Nachname: นามสกุล\n• Geburtsdatum: วันเกิด\n• Adresse / Wohnort: ที่อยู่\n• PLZ = Postleitzahl = รหัสไปรษณีย์',ico:'📋'},
+
+  {cat:'pruefung',q:'Wie schreibt man das Datum auf Deutsch? (วันที่ 15 มิถุนายน 2026)',
+   opts:['15.06.2026','06/15/2026','2026-06-15','15. June 2026'],ans:0,
+   exp:'เยอรมนีใช้รูปแบบ: Tag.Monat.Jahr (วัน.เดือน.ปี)\n15.06.2026 = 15. Juni 2026\n\nเดือน:\nJanuar, Februar, März, April, Mai, Juni,\nJuli, August, September, Oktober, November, Dezember\n\nJuni = มิถุนายน ✓',ico:'📅'},
+
+  {cat:'pruefung',q:'Lesen: "Die Speicherstadt Hamburg ist weltweit bekannt." Richtig oder falsch – Hamburg hat eine Speicherstadt.',
+   opts:['Richtig ✓','Falsch ✗'],ans:0,
+   exp:'Richtig! = ถูกต้อง!\ndie Speicherstadt Hamburg เป็นย่านโกดังประวัติศาสตร์ในฮัมบูร์ก ถูกสร้างในศตวรรษที่ 19 เป็นมรดกโลก UNESCO ปัจจุบันเป็นแหล่งท่องเที่ยว พิพิธภัณฑ์ สำนักงาน\n\nTipp สำหรับข้อสอบ Lesen: อ่านหา Schlüsselwörter (คำสำคัญ) ก่อน จากนั้นหาในข้อความ',ico:'📍'},
+
+  {cat:'pruefung',q:'Sprechen: Ihr Partner fragt "Was machst du gern in der Freizeit?" Sie antworten am besten:',
+   opts:[
+     'Ich lese gern und gehe oft ins Kino.',
+     'Ich heiße Maple und komme aus Thailand.',
+     'Es ist jetzt 15 Uhr.',
+     'Ich möchte bitte ein Wasser.'
+   ],ans:0,
+   exp:'ตอบตรงกับคำถามเสมอ!\nWas machst du gern? = ทำอะไรชอบ? → ตอบด้วยกิจกรรม\n\nรูปแบบที่ดี:\n"Ich [Verb] gern [Objekt]. Außerdem [Verb] ich auch gern..."\n\nตัวอย่าง: "Ich lese gern. Außerdem gehe ich oft ins Kino und koche gern." ✓\n\nหลีกเลี่ยงตอบออกนอกเรื่อง!',ico:'🗣️'},
+
+  {cat:'pruefung',q:'E-Mail schreiben: Wie beginnt man eine formelle E-Mail?',
+   opts:[
+     'Sehr geehrte Damen und Herren,',
+     'Hallo! Wie geht\'s dir?',
+     'Hey,',
+     'Liebe Mama,'
+   ],ans:0,
+   exp:'Sehr geehrte Damen und Herren = เรียนท่านผู้เกี่ยวข้อง (ทางการที่สุด ไม่รู้จักชื่อ)\nSehr geehrter Herr Müller = เรียนคุณ Müller (รู้ชื่อ ทางการ)\n\nไม่เป็นทางการ:\nLiebe/Lieber + Name = เรียนคุณ... (รู้จักกัน)\nHallo + Name = สวัสดี (เพื่อน)\n\nสิ้นสุด E-Mail ทางการ:\nMit freundlichen Grüßen = ขอแสดงความนับถือ',ico:'✉️'},
+
+  // ── NEUE FRAGEN (Kap 03–05 aus Übungsbuch) ────────
+  {cat:'wohnen',q:'Was bedeutet "gemütlich"?',
+   opts:['cozy / น่าสบาย / อบอุ่น','laut / เสียงดัง','günstig / ถูก','groß / ใหญ่'],ans:0,
+   exp:'gemütlich = อบอุ่น น่าสบาย cozy\nDas Zimmer ist sehr gemütlich. = ห้องนี้น่าอยู่มาก\ngemütlich ↔ ungemütlich (ไม่น่าอยู่)\nเป็นคำคุณศัพท์สำคัญมากใน Kapitel 3!',ico:'🛋️'},
+
+  {cat:'wohnen',q:'Was passt NICHT in die Gruppe? "Berg / See / Fluss / Büro"',
+   opts:['Büro (สำนักงาน)','Berg (ภูเขา)','See (ทะเลสาบ)','Fluss (แม่น้ำ)'],ans:0,
+   exp:'Büro ไม่ใช่ Landschaft (ภูมิทัศน์)\nBerg, See, Fluss = Natur/Landschaft\nBüro = สถานที่ทำงาน → ไม่เข้าพวก!\n\nTipp: หาสิ่งที่ "ต่างหมวดหมู่" จากคำอื่นๆ',ico:'❌'},
+
+  {cat:'wohnen',q:'Was bedeutet "der Mitbewohner / die Mitbewohnerin"?',
+   opts:['เพื่อนร่วมบ้าน (WG)','เพื่อนร่วมงาน (Büro)','เพื่อนบ้าน (Nachbar)','เพื่อนร่วมชั้นเรียน'],ans:0,
+   exp:'Mitbewohner = เพื่อนร่วมบ้าน (ใน WG)\nBau: mit + Bewohner = อยู่ด้วยกัน + ผู้อยู่อาศัย\n\nเปรียบเทียบ:\n• Mitbewohner = เพื่อนร่วมบ้าน (WG)\n• Kollege = เพื่อนร่วมงาน (Büro)\n• Nachbar = เพื่อนบ้าน (อยู่ข้างๆ)',ico:'🏠'},
+
+  {cat:'grammatik',q:'Perfekt von "arbeiten": Er hat gestern viel ___.',
+   opts:['gearbeitet','arbeitete','gearbeit','arbeitiert'],ans:0,
+   exp:'regelmäßig: ge- + Stamm + -t / -et\narbeiten → ge + arbeit + et = gearbeitet\n(ใช้ -et เพราะ Stamm ลงท้ายด้วย -t)\n\nรูปแบบ Perfekt: haben + ... + Partizip II\nEr HAT viel GEARBEITET. ✓\nSie HAT das Zimmer GESUCHT. ✓',ico:'⏰'},
+
+  {cat:'grammatik',q:'Welches Hilfsverb braucht "fahren" im Perfekt?',
+   opts:['sein','haben','werden','können'],ans:0,
+   exp:'fahren = sein-Verb (Bewegungsverb – เคลื่อนที่จาก A ไป B)\nSie IST nach Berlin gefahren. ✓\n\nFaustregeln für "sein":\n✅ Bewegung von A→B: fahren, gehen, kommen, fliegen\n✅ Zustandsänderung: werden, wachsen\n✅ sein, bleiben (ตัวมันเอง)\n\nทั้งหมดอื่น → haben',ico:'🚗'},
+
+  {cat:'grammatik',q:'Perfekt: "Sie ___ nach Hamburg ___ ." (kommen)',
+   opts:['ist ... gekommen','hat ... gekommen','ist ... gekommt','hat ... gekommt'],ans:0,
+   exp:'kommen = sein-Verb (Bewegungsverb)\nPartizip II von kommen = gekommen (ไม่สม่ำเสมอ!)\n\nSie IST nach Hamburg GEKOMMEN. ✓\n\nWichtige unregelmäßige Partizipien:\n• kommen → gekommen\n• gehen → gegangen\n• fahren → gefahren\n• sein → gewesen\n• haben → gehabt',ico:'✈️'},
+
+  {cat:'grammatik',q:'Partizip II von "einziehen" (ย้ายเข้า)?',
+   opts:['eingezogen','einzieht','geeinzogen','einziehend'],ans:0,
+   exp:'einziehen = trennbares Verb (กริยาแบ่งแยก)\nPartizip II: ein + ge + zogen = eingezogen\n\n⚠️ กฎ trennbare Verben:\nge- วางระหว่าง Präfix กับ Stamm!\n• ein|ge|zogen ✓\n• aus|ge|zogen ✓\n• um|ge|zogen ✓\n\nIch bin letzte Woche eingezogen. = ย้ายเข้ามาเมื่ออาทิตย์ที่แล้ว',ico:'📦'},
+
+  {cat:'grammatik',q:'Pronomen für "der See": "Der See ist schön. ___ ist groß."',
+   opts:['Er','Sie','Es','Den'],ans:0,
+   exp:'der See = maskulin → Pronomen Nominativ = er\n\nPronoменregeln (Nom.):\n• der (maskulin) → ER\n• die (feminin) → SIE\n• das (neutrum) → ES\n• die (Plural) → SIE\n\nBeispiele:\nDie Stadt heißt Hamburg → SIE ist groß.\nDas Zimmer ist schön → ES ist gemütlich.',ico:'🔵'},
+
+  {cat:'grammatik',q:'"Ich vermisse ___." – Akkusativ von "du"',
+   opts:['dich','dir','du','dein'],ans:0,
+   exp:'Personalpronomen Akkusativ:\nich → mich\ndu → DICH ✓\ner → ihn\nsie → sie\n\nIch vermisse DICH! = ฉันคิดถึงคุณ!\nMag er SIE? = เขาชอบเธอไหม?\nSie sieht IHN. = เธอเห็นเขา',ico:'💬'},
+
+  {cat:'grammatik',q:'Vorfeld-Regel: Welche Satzstellung ist richtig?',
+   opts:['Heute fahre ich nach Hamburg.','Heute ich fahre nach Hamburg.','Heute ich nach Hamburg fahre.','Fahre ich heute nach Hamburg.'],ans:0,
+   exp:'V2-Regel: กริยาอยู่ Position 2 เสมอ!\n\nPos.1: Heute\nPos.2: FAHRE (Verb → Inversion!)\nPos.3: ich (Subjekt หลัง Verb)\n\n"Heute FAHRE ICH nach Hamburg." ✓\n\nInversion เกิดขึ้นเมื่อ Position 1 ≠ Subjekt',ico:'📍'},
+
+  {cat:'arbeit',q:'Was ist ein deutsches Synonym für "das Meeting"?',
+   opts:['die Besprechung','die Freizeit','der Ausflug','die Miete'],ans:0,
+   exp:'das Meeting = die Besprechung = การประชุม\n\nInternationale Wörter mit deutschen Entsprechungen:\n• Meeting → Besprechung / Treffen\n• Manager → Leiter / Chef\n• Stress → Druck\n• Training → Ausbildung / Übung\n\nทั้งสองรูปแบบใช้ได้ในภาษาเยอรมันปัจจุบัน',ico:'💼'},
+
+  {cat:'arbeit',q:'Was bedeutet "die Karriere"?',
+   opts:['เส้นทางอาชีพ / ความก้าวหน้า','วันหยุดพักร้อน','ที่พักอาศัย','ข้อสอบ'],ans:0,
+   exp:'die Karriere = เส้นทางอาชีพ / ความก้าวหน้าในอาชีพ\nKombinationen:\n• Karriere machen = ก้าวหน้าในอาชีพ\n• eine gute Karriere haben = มีอาชีพที่ดี\n• Karriereplanung = การวางแผนอาชีพ\n\nจาก Französisch "carrière"',ico:'📈'},
+
+  {cat:'arbeit',q:'"Der Blog" ist auf Deutsch auch...',
+   opts:['das Online-Tagebuch','die Zeitung','das Lehrbuch','der Brief'],ans:0,
+   exp:'der Blog = Online-Tagebuch = บันทึกออนไลน์\nจาก Englisch "weblog" → blog\n\nVerwandte Wörter:\n• bloggen = เขียนบล็อก (กริยา)\n• der Blogger / die Bloggerin = คนเขียนบล็อก\n• der Beitrag = โพสต์ / บทความ\n• die Leser = ผู้อ่าน',ico:'💻'},
+
+  {cat:'freizeit',q:'"Ach, komm schon!" – Was bedeutet das?',
+   opts:['มาเถอะ! ทำเถอะ! (ชวน)','ลาก่อน!','ดีมาก!','ฉันเสร็จแล้ว'],ans:0,
+   exp:'"Ach, komm schon!" = ภาษาพูดสบายๆ = "มาเถอะ! ไปเถอะ!"\n\nKapitel 5 ชื่อ: "Ach, komm schon! Das macht bestimmt Spaß!"\n\nคำอุทาน (Ausrufe) ที่ใช้บ่อย:\n• Ach so! = อ้อ! (เข้าใจแล้ว)\n• Ach was! = ไม่น่าเชื่อ!\n• Ach, komm schon! = มาเถอะ!\n• Na und? = แล้วไง?',ico:'🙌'},
+
+  {cat:'freizeit',q:'Wie sagt man "เล่นกีฬา" auf Deutsch?',
+   opts:['Sport treiben / Sport machen','Sport spielen / Sport fahren','Sport haben / Sport sein','Sport nehmen / Sport geben'],ans:0,
+   exp:'Sport treiben = เล่นกีฬา (ทางการกว่า)\nSport machen = เล่นกีฬา (พูดทั่วไป)\n\nKombinationen:\n• Fußball spielen (เล่นฟุตบอล)\n• schwimmen gehen (ไปว่ายน้ำ)\n• ins Fitnessstudio gehen (ไปยิม)\n\nIch treibe gern Sport. = ฉันชอบเล่นกีฬา ✓',ico:'⚽'},
+
+  {cat:'pruefung',q:'Im Formular: Was bedeutet "PLZ"?',
+   opts:['Postleitzahl (รหัสไปรษณีย์)','Personalliste','Prüfungslizenz','Passwort'],ans:0,
+   exp:'PLZ = Postleitzahl = รหัสไปรษณีย์\nIn Deutschland: 5-stellig z.B. 20099 (Hamburg)\n\nFelder im deutschen Formular:\n• Vorname / Nachname\n• Geburtsdatum (TT.MM.JJJJ)\n• PLZ + Wohnort\n• Adresse: Straße + Hausnummer\n• Nationalität / Muttersprache\n• Anrede: Herr / Frau',ico:'📋'},
+
+  {cat:'pruefung',q:'Die Elbphilharmonie befindet sich in...',
+   opts:['Hamburg','Berlin','München','Frankfurt'],ans:0,
+   exp:'Die Elbphilharmonie ist in HAMBURG!\nSie ist eine Konzerthalle am Hafen, eröffnet 2017.\nDas Gebäude steht auf einem alten Speicher.\n\nHamburg Sehenswürdigkeiten:\n• Die Speicherstadt (UNESCO-Weltkulturerbe)\n• Der Hafen / Fischmarkt\n• Die Elbphilharmonie\n• Die Alster (See mitten in der Stadt)',ico:'🎵'},
+
+  {cat:'pruefung',q:'Welche Anrede schreibt man für eine Frau im Formular?',
+   opts:['Frau','Herr','Fräulein','Dame'],ans:0,
+   exp:'"Frau" = คุณผู้หญิง (ใช้สำหรับผู้หญิงทุกคน ไม่ว่าจะแต่งงานหรือยัง)\n"Herr" = คุณผู้ชาย\n\n⚠️ "Fräulein" (Miss/สาวโสด) เลิกใช้แล้วในเยอรมนีสมัยใหม่!\n\nใน E-Mail ทางการ:\n• Sehr geehrter Herr [Nachname],\n• Sehr geehrte Frau [Nachname],\nสิ้นสุด: Mit freundlichen Grüßen',ico:'👤'},
+
+  {cat:'pruefung',q:'Hören: Sie hören "Guten Morgen! Ich hätte gern einen Termin bei Frau Dr. Müller." Was ist das?',
+   opts:['Arzttermin vereinbaren','Hotel buchen','Essen bestellen','Zug buchen'],ans:0,
+   exp:'Schlüsselwörter: "Termin" + "Frau Dr." = นัดแพทย์\n\nเทคนิค Hören:\n1. อ่านคำถามก่อนฟัง\n2. ฟังหา Schlüsselwörter (คำสำคัญ)\n3. "Termin" = นัดหมาย\n4. "Dr." = แพทย์\n→ นัดหมอ = Arzttermin ✓\n\nสำนวน: "Ich hätte gern einen Termin." = ขอนัดหมายได้ไหมคะ',ico:'🎧'},
+];
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+let S = {xp:0,correct:0,streak:0,total:0};
+let QZ = {qs:[],idx:0,score:0,cat:'all',curStreak:0};
+let vCat = 'all';
+
+function loadS(){
+  const d = localStorage.getItem('maple_de');
+  if(d){try{Object.assign(S,JSON.parse(d))}catch(e){}}
+  updateStats();
+}
+function saveS(){localStorage.setItem('maple_de',JSON.stringify(S))}
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function nav(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
+  document.getElementById('pg-'+p).classList.add('active');
+  const nb = document.getElementById('nb-'+p);
+  if(nb) nb.classList.add('active');
+  if(p==='quiz') exitQuiz(false);
+  if(p==='vocab') renderVocab();
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════════════════
+// ÜBUNGEN – SHARED
+// ═══════════════════════════════════════════════════
+function toggleEx(id){
+  const body=document.getElementById('ex-'+id);
+  const arr=document.getElementById('arr-'+id);
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  arr.classList.toggle('open',!isOpen);
+  if(!isOpen){
+    if(id==='lt'&&!ltInited){initLT();ltInited=true;}
+    if(id==='gt'&&!gtInited){initGT();gtInited=true;}
+    if(id==='oo'&&!ooInited){initOO();ooInited=true;}
+    if(id==='wd'&&!wdInited){initWD();wdInited=true;}
+    if(id==='iw'&&!iwInited){initIW();iwInited=true;}
+    if(id==='ar'&&!arInited){initAR();arInited=true;}
+    if(id==='pr'&&!prInited){initPR();prInited=true;}
+    if(id==='pl'&&!plInited){initPL();plInited=true;}
+    if(id==='la'&&!laInited){initLA();laInited=true;}
+    if(id==='ws'&&!wsInited){initWS();wsInited=true;}
+    if(id==='vf'&&!vfInited){initVF();vfInited=true;}
+    if(id==='na'&&!naInited){initNA();naInited=true;}
+    if(id==='fz'&&!fzInited){initFZ();fzInited=true;}
+    if(id==='pt'&&!ptInited){initPT();ptInited=true;}
+  }
+}
+let ltInited=false,gtInited=false,ooInited=false,wdInited=false,iwInited=false;
+let arInited=false,prInited=false,plInited=false,laInited=false,wsInited=false;
+let vfInited=false,naInited=false,fzInited=false,ptInited=false;
+
+// ═══════════════════════════════════════════════════
+// EX 1: LÜCKENTEXT
+// ═══════════════════════════════════════════════════
+const LT_WORDS=['toll','schade','komisch','echt','Leider','weit'];
+const LT_ANS  =['toll','schade','komisch','echt','Leider','weit'];
+let ltGaps=new Array(6).fill(null);
+let ltBank=[];
+
+function initLT(){
+  ltGaps=new Array(6).fill(null);
+  ltBank=LT_WORDS.map(w=>({word:w,used:false}));
+  for(let i=0;i<6;i++){const g=document.getElementById('lt-g'+i);if(g){g.textContent='___';g.className='gap';}}
+  const r=document.getElementById('lt-result');if(r){r.style.display='none';}
+  renderLTBank();
+}
+function renderLTBank(){
+  document.getElementById('lt-bank').innerHTML=ltBank.map((b,i)=>
+    `<button class="wb-word" ${b.used?'disabled':''} onclick="ltPick(${i})">${b.word}</button>`
+  ).join('');
+}
+function ltPick(i){
+  if(ltBank[i].used) return;
+  const empty=ltGaps.indexOf(null);
+  if(empty===-1) return;
+  ltBank[i].used=true;
+  ltGaps[empty]=ltBank[i].word;
+  const g=document.getElementById('lt-g'+empty);
+  g.textContent=ltBank[i].word;
+  g.classList.add('filled');
+  renderLTBank();
+}
+function ltRemove(i){
+  if(!ltGaps[i]) return;
+  const word=ltGaps[i];
+  ltGaps[i]=null;
+  const bi=ltBank.findIndex(b=>b.word===word&&b.used);
+  if(bi>=0) ltBank[bi].used=false;
+  const g=document.getElementById('lt-g'+i);
+  g.textContent='___';
+  g.className='gap';
+  renderLTBank();
+}
+function checkLT(){
+  let ok=0;
+  for(let i=0;i<6;i++){
+    const g=document.getElementById('lt-g'+i);
+    if(ltGaps[i]===LT_ANS[i]){ok++;g.className='gap ok';}
+    else{g.className='gap err';if(ltGaps[i])g.textContent=ltGaps[i]+'→'+LT_ANS[i];}
+  }
+  const r=document.getElementById('lt-result');
+  r.className='ex-result '+(ok===6?'ok':ok>=4?'mix':'bad');
+  r.textContent=ok===6?'🎉 Perfekt! Alle 6 Lücken richtig! +30 XP':`${ok}/6 richtig. คำที่ถูก: `+LT_ANS.filter((_,i)=>ltGaps[i]===LT_ANS[i]).join(', ');
+  r.style.display='block';
+  if(ok===6){S.xp+=30;saveS();updateStats();}
+}
+
+// ═══════════════════════════════════════════════════
+// EX 2: GEGENTEIL MATCHING
+// ═══════════════════════════════════════════════════
+const GT_PAIRS=[
+  ['groß','klein'],['laut','leise'],['hell','dunkel'],
+  ['teuer','günstig'],['modern','altmodisch'],['warm','kalt'],
+];
+let gtRightOrder=[];
+let gtLeftSel=-1;
+let gtMatchedL=new Set();
+let gtMatchedR=new Set();
+
+function initGT(){
+  gtRightOrder=[0,1,2,3,4,5].sort(()=>Math.random()-.5);
+  gtLeftSel=-1;
+  gtMatchedL=new Set();
+  gtMatchedR=new Set();
+  renderGT();
+  const r=document.getElementById('gt-result');if(r)r.style.display='none';
+}
+function renderGT(){
+  const lc=document.getElementById('gt-left');
+  const rc=document.getElementById('gt-right');
+  if(!lc||!rc) return;
+  lc.innerHTML=GT_PAIRS.map(([w],i)=>{
+    let cls='match-item';
+    if(gtMatchedL.has(i)) cls+=' matched';
+    else if(i===gtLeftSel) cls+=' selected';
+    return `<button class="${cls}" onclick="gtPickLeft(${i})">${w}</button>`;
+  }).join('');
+  rc.innerHTML=gtRightOrder.map((pairIdx,ri)=>{
+    let cls='match-item';
+    if(gtMatchedR.has(ri)) cls+=' matched';
+    return `<button class="${cls}" onclick="gtPickRight(${ri})">${GT_PAIRS[pairIdx][1]}</button>`;
+  }).join('');
+}
+function gtPickLeft(i){
+  if(gtMatchedL.has(i)) return;
+  gtLeftSel=i;
+  renderGT();
+}
+function gtPickRight(ri){
+  if(gtLeftSel===-1) return;
+  if(gtMatchedR.has(ri)) return;
+  const correctPairIdx=gtLeftSel;
+  const clickedPairIdx=gtRightOrder[ri];
+  if(correctPairIdx===clickedPairIdx){
+    gtMatchedL.add(gtLeftSel);
+    gtMatchedR.add(ri);
+    S.xp+=5;saveS();updateStats();
+    gtLeftSel=-1;
+    renderGT();
+    if(gtMatchedL.size===GT_PAIRS.length){
+      const r=document.getElementById('gt-result');
+      r.className='ex-result ok';r.textContent='🎉 Alle Paare gefunden! Ausgezeichnet!';r.style.display='block';
+    }
+  } else {
+    // flash wrong
+    const items=document.getElementById('gt-right').querySelectorAll('.match-item');
+    items[ri].classList.add('wrong-flash');
+    setTimeout(()=>items[ri].classList.remove('wrong-flash'),400);
+    gtLeftSel=-1;
+    renderGT();
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// EX 3: WAS PASST NICHT?
+// ═══════════════════════════════════════════════════
+const OO_DATA=[
+  {label:'Wohnräume',words:['Küche','Wohnzimmer','Schlafzimmer','Kollege'],wrong:3,
+   exp:'Kollege = เพื่อนร่วมงาน → ไม่ใช่ห้องในบ้าน'},
+  {label:'Natur / Landschaft',words:['Berg','See','Wald','Büro'],wrong:3,
+   exp:'Büro = สำนักงาน → ไม่ใช่ Landschaft'},
+  {label:'Arbeit / Beruf',words:['Termin','Gehalt','Stelle','Ausflug'],wrong:3,
+   exp:'Ausflug = ทริปเที่ยว → ไม่ใช่คำงาน'},
+  {label:'Gefühle / Reaktionen',words:['toll','schade','leider','günstig'],wrong:3,
+   exp:'günstig = ถูก/ราคาดี (คำคุณศัพท์) → ไม่ใช่ Reaktion/Gefühl'},
+  {label:'Verben: Umzug',words:['einziehen','ausziehen','umziehen','bewerben'],wrong:3,
+   exp:'sich bewerben = สมัครงาน → ไม่เกี่ยวกับการย้ายบ้าน'},
+];
+let ooState=[];
+function initOO(){
+  ooState=OO_DATA.map(g=>({answered:false,correct:false}));
+  renderOO();
+  const r=document.getElementById('oo-result');if(r)r.style.display='none';
+}
+function renderOO(){
+  document.getElementById('oo-groups').innerHTML=OO_DATA.map((g,gi)=>`
+    <div class="oo-group">
+      <div class="oo-label">กลุ่ม ${gi+1}: ${g.label}</div>
+      <div class="oo-words">${g.words.map((w,wi)=>{
+        let cls='oo-word';
+        if(ooState[gi]&&ooState[gi].answered){
+          if(wi===g.wrong) cls+=' oo-correct';
+          else cls+=' oo-done';
+        }
+        return `<button class="${cls}" onclick="ooPick(${gi},${wi})">${w}</button>`;
+      }).join('')}</div>
+      ${ooState[gi]&&ooState[gi].answered?`<div style="font-size:12px;color:var(--ok);margin-top:6px">✅ ${g.exp}</div>`:''}
+    </div>`).join('');
+}
+function ooPick(gi,wi){
+  if(ooState[gi].answered) return;
+  const g=OO_DATA[gi];
+  ooState[gi].answered=true;
+  ooState[gi].correct=wi===g.wrong;
+  if(ooState[gi].correct){S.xp+=5;saveS();updateStats();}
+  renderOO();
+  const allDone=ooState.every(s=>s.answered);
+  if(allDone){
+    const correct=ooState.filter(s=>s.correct).length;
+    const r=document.getElementById('oo-result');
+    r.className='ex-result '+(correct===5?'ok':correct>=3?'mix':'bad');
+    r.textContent=`${correct}/5 ถูก – `+(correct===5?'🎉 Perfekt!':'ทบทวนกลุ่มที่ผิดอีกครั้งนะ');
+    r.style.display='block';
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// EX 4: WEIL / DESHALB
+// ═══════════════════════════════════════════════════
+const WD_QS=[
+  {q:'Ich suche eine neue WG, ___ die alte Wohnung zu teuer ist.',
+   opts:['weil die alte Wohnung zu teuer ist.','deshalb die alte Wohnung zu teuer ist.','weil ist die alte Wohnung zu teuer.','deshalb ist die Wohnung zu teuer.'],ans:0,
+   exp:'weil → กริยาอยู่ท้าย: "...weil die alte Wohnung zu teuer IST." ✓'},
+  {q:'Er hat viel gearbeitet. ___ ist er jetzt müde.',
+   opts:['Deshalb ist er jetzt müde.','Weil ist er jetzt müde.','Deshalb er ist jetzt müde.','Weil er ist müde.'],ans:0,
+   exp:'deshalb → Position 1 → Inversion: deshalb + Verb + Subjekt\n"Deshalb IST ER jetzt müde." ✓'},
+  {q:'Sie kündigt, ___ sie einen besseren Job gefunden hat.',
+   opts:['weil sie einen besseren Job gefunden hat.','weil sie hat einen besseren Job gefunden.','deshalb sie einen besseren Job gefunden hat.','weil sie gefunden hat einen besseren Job.'],ans:0,
+   exp:'weil → Hilfsverb hat steht ganz am Ende: "...weil sie einen besseren Job gefunden HAT." ✓'},
+  {q:'Das Zimmer ist günstig. ___ nehme ich es.',
+   opts:['Deshalb nehme ich es.','Weil nehme ich es.','Deshalb ich nehme es.','Weil das Zimmer nehme ich es.'],ans:0,
+   exp:'deshalb → Inversion: deshalb + NEHME + ich\n"Deshalb NEHME ICH es." ✓'},
+];
+let wdAnswered=[];
+function initWD(){
+  wdAnswered=new Array(WD_QS.length).fill(null);
+  renderWD();
+  const r=document.getElementById('wd-result');if(r)r.style.display='none';
+}
+function renderWD(){
+  document.getElementById('wd-questions').innerHTML=WD_QS.map((q,qi)=>`
+    <div class="weil-q">
+      <div class="weil-q-text">${qi+1}. ${q.q}</div>
+      <div class="weil-opts">${q.opts.map((o,oi)=>{
+        let cls='weil-opt';
+        if(wdAnswered[qi]!==null){
+          cls+=(oi===q.ans?' ok':(oi===wdAnswered[qi]?' err':''));
+        }
+        const dis=wdAnswered[qi]!==null?'disabled':'';
+        return `<button class="${cls}" ${dis} onclick="wdPick(${qi},${oi})">${o}</button>`;
+      }).join('')}</div>
+      ${wdAnswered[qi]!==null?`<div style="font-size:12px;margin-top:8px;color:var(--muted)">💡 ${q.exp}</div>`:''}
+    </div>`).join('');
+}
+function wdPick(qi,oi){
+  if(wdAnswered[qi]!==null) return;
+  wdAnswered[qi]=oi;
+  if(oi===WD_QS[qi].ans){S.xp+=10;saveS();updateStats();}
+  renderWD();
+  if(wdAnswered.every(a=>a!==null)){
+    const ok=wdAnswered.filter((a,i)=>a===WD_QS[i].ans).length;
+    const r=document.getElementById('wd-result');
+    r.className='ex-result '+(ok===4?'ok':ok>=2?'mix':'bad');
+    r.textContent=`${ok}/4 ถูก – `+(ok===4?'🎉 Sehr gut! weil/deshalb เข้าใจแล้ว!':'ทบทวน: weil → Verb-letzt, deshalb → Inversion');
+    r.style.display='block';
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// EX 5: INTERNATIONALE WÖRTER
+// ═══════════════════════════════════════════════════
+const IW_PAIRS=[
+  ['die Karriere','เส้นทางอาชีพ'],
+  ['der Stress','ความเครียด'],
+  ['das Training','การฝึกอบรม'],
+  ['der Manager','ผู้จัดการ'],
+  ['die Firma','บริษัท'],
+  ['der Blog','บันทึกออนไลน์'],
+];
+let iwRightOrder=[];
+let iwLeftSel=-1;
+let iwMatchedL=new Set();
+let iwMatchedR=new Set();
+
+function initIW(){
+  iwRightOrder=[0,1,2,3,4,5].sort(()=>Math.random()-.5);
+  iwLeftSel=-1;iwMatchedL=new Set();iwMatchedR=new Set();
+  renderIW();
+  const r=document.getElementById('iw-result');if(r)r.style.display='none';
+}
+function renderIW(){
+  const lc=document.getElementById('iw-left');
+  const rc=document.getElementById('iw-right');
+  if(!lc||!rc) return;
+  lc.innerHTML=IW_PAIRS.map(([w],i)=>{
+    let cls='match-item';
+    if(iwMatchedL.has(i)) cls+=' matched';
+    else if(i===iwLeftSel) cls+=' selected';
+    return `<button class="${cls}" onclick="iwPickLeft(${i})">${w}</button>`;
+  }).join('');
+  rc.innerHTML=iwRightOrder.map((pi,ri)=>{
+    let cls='match-item';
+    if(iwMatchedR.has(ri)) cls+=' matched';
+    return `<button class="${cls}" onclick="iwPickRight(${ri})" style="font-size:13px">${IW_PAIRS[pi][1]}</button>`;
+  }).join('');
+}
+function iwPickLeft(i){if(iwMatchedL.has(i))return;iwLeftSel=i;renderIW();}
+function iwPickRight(ri){
+  if(iwLeftSel===-1||iwMatchedR.has(ri)) return;
+  if(iwLeftSel===iwRightOrder[ri]){
+    iwMatchedL.add(iwLeftSel);iwMatchedR.add(ri);
+    S.xp+=5;saveS();updateStats();
+    iwLeftSel=-1;renderIW();
+    if(iwMatchedL.size===IW_PAIRS.length){
+      const r=document.getElementById('iw-result');
+      r.className='ex-result ok';r.textContent='🎉 Perfekt! ทุกคู่ถูกต้อง!';r.style.display='block';
+    }
+  } else {
+    const items=document.getElementById('iw-right').querySelectorAll('.match-item');
+    items[ri].classList.add('wrong-flash');
+    setTimeout(()=>items[ri].classList.remove('wrong-flash'),400);
+    iwLeftSel=-1;renderIW();
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// EX 6: STECKBRIEF
+// ═══════════════════════════════════════════════════
+const SB_ANS={
+  anrede:['frau'],
+  vorname:['katharina'],
+  nachname:['jacobi'],
+  datum:['03.05.1985','3.5.1985','3.05.1985','03.5.1985'],
+  geburtsort:['hamburg'],
+  beruf:['grafikdesignerin'],
+  strasse:['alsterstraße 12','alsterstrasse 12'],
+  plz:['20099'],
+  wohnort:['hamburg'],
+  nationalitaet:['deutsch','deutsche'],
+  sprachen:['deutsch','englisch','französisch'],
+};
+function checkSB(){
+  const fields=['anrede','vorname','nachname','datum','geburtsort','beruf','strasse','plz','wohnort','nationalitaet','sprachen'];
+  let ok=0;
+  fields.forEach(f=>{
+    const el=document.getElementById('sb-'+f);
+    const val=(el.value||'').trim().toLowerCase();
+    const answers=SB_ANS[f];
+    const correct=answers.some(a=>val.includes(a)||a.includes(val)&&val.length>2);
+    el.className=correct?'ok':'err';
+    if(correct) ok++;
+  });
+  const r=document.getElementById('sb-result');
+  r.className='ex-result '+(ok===fields.length?'ok':ok>=8?'mix':'bad');
+  r.textContent=`${ok}/${fields.length} Felder korrekt – `+(ok===fields.length?'🎉 Perfekt ausgefüllt!':'แก้ไขช่องที่เป็นสีแดงนะ');
+  r.style.display='block';
+  if(ok===fields.length){S.xp+=20;saveS();updateStats();}
+}
+function resetSB(){
+  ['anrede','vorname','nachname','datum','geburtsort','beruf','strasse','plz','wohnort','nationalitaet','sprachen'].forEach(f=>{
+    const el=document.getElementById('sb-'+f);
+    el.value='';el.className='';
+  });
+  const r=document.getElementById('sb-result');if(r)r.style.display='none';
+}
+
+// ═══════════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════════
+function startQuiz(cat){
+  QZ.cat = cat;
+  let pool = cat==='all' ? [...QS] : QS.filter(q=>q.cat===cat);
+  pool = pool.sort(()=>Math.random()-.5);
+  if(pool.length>12) pool=pool.slice(0,12);
+  QZ.qs=pool; QZ.idx=0; QZ.score=0; QZ.curStreak=0;
+
+  document.getElementById('qz-cats').style.display='none';
+  document.getElementById('qz-active').style.display='block';
+  document.getElementById('qz-result').style.display='none';
+
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('pg-quiz').classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
+  document.getElementById('nb-quiz').classList.add('active');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  if(QZ.idx>=QZ.qs.length){showResult();return;}
+  const q=QZ.qs[QZ.idx], tot=QZ.qs.length;
+  const pct=(QZ.idx/tot)*100;
+  document.getElementById('qz-bar').style.width=pct+'%';
+  document.getElementById('qz-score').textContent='⭐ '+QZ.score;
+
+  const lets=['A','B','C','D'];
+  const opts = q.opts.map((o,i)=>`
+    <button class="opt" id="o${i}" onclick="pick(${i})">
+      <span class="opt-let">${lets[i]}</span><span>${o}</span>
+    </button>`).join('');
+
+  const ctx = q.ctx ? `<div class="qctx">"${q.ctx}"</div>` : '';
+
+  // dots
+  let dots='';
+  for(let i=0;i<tot;i++){
+    let c='qdot';
+    if(i<QZ.idx) c+= (QZ.qs[i]._ok?' done':' bad');
+    else if(i===QZ.idx) c+=' cur';
+    dots+=`<div class="${c}"></div>`;
+  }
+
+  document.getElementById('qz-area').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px">
+      <span style="font-size:13px;color:var(--muted)">คำถาม ${QZ.idx+1} / ${tot}</span>
+      <span style="font-size:22px">${q.ico||'❓'}</span>
+    </div>
+    <div class="qdots">${dots}</div>
+    <div class="qcard pop-in">
+      <span class="qbadge">${catLabel(q.cat)}</span>
+      <div class="qtext">${q.q}</div>
+      ${ctx}
+      <div class="opts">${opts}</div>
+      <div class="fb" id="fb"></div>
+    </div>
+    <button class="next-btn" id="nxt" onclick="nextQ()">
+      ${QZ.idx+1<tot?'ข้อถัดไป →':'ดูผลลัพธ์ 🎉'}
+    </button>`;
+}
+
+function catLabel(c){
+  return{wohnen:'🏠 WG & Wohnen',arbeit:'💼 Arbeit',grammatik:'📐 Grammatik',freizeit:'🎭 Freizeit',pruefung:'📝 Prüfung'}[c]||c;
+}
+
+function pick(i){
+  const q=QZ.qs[QZ.idx];
+  const ok=i===q.ans;
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  document.getElementById('o'+i).classList.add(ok?'ok':'err');
+  if(!ok) document.getElementById('o'+q.ans).classList.add('ok');
+
+  q._ok=ok;
+  if(ok){QZ.score++;S.correct++;QZ.curStreak++;S.xp+=10;if(QZ.curStreak>=3)S.xp+=5;}
+  else{QZ.curStreak=0;}
+  S.total++;S.streak=Math.max(S.streak,QZ.curStreak);
+  saveS(); updateStats();
+
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(ok?'ok':'err');
+  fb.innerHTML=`
+    <div class="fb-title">${ok?'✅ ถูกต้อง! เก่งมาก! 🎊':'❌ ยังไม่ถูก...'}</div>
+    ${!ok?`<div style="font-size:14px;margin-bottom:6px">คำตอบที่ถูก: <b>${q.opts[q.ans]}</b></div>`:''}
+    <div class="fb-thai"><span class="fb-lbl">💡 คำอธิบาย (ภาษาไทย)</span>${q.exp.replace(/\n/g,'<br>')}</div>`;
+
+  document.getElementById('nxt').classList.add('show');
+}
+
+function nextQ(){QZ.idx++;renderQ();}
+
+function showResult(){
+  document.getElementById('qz-active').style.display='none';
+  document.getElementById('qz-result').style.display='block';
+  const tot=QZ.qs.length, sc=QZ.score, p=sc/tot;
+  const info = p>=.9 ? ['🏆','สุดยอดมาก! Maple เก่งมากเลย! นั่นคือเกรด A+ 🎉 ภูมิใจใน​คุณมาก!']
+    : p>=.7 ? ['⭐','ดีมาก! ยังเหลืออีกนิดหน่อย ลองทำใหม่ได้เลย! 💪']
+    : p>=.5 ? ['📚','ผ่านครึ่งแล้ว! ลองทบทวนคำอธิบายและทำใหม่นะ 😊']
+    : ['🌱','ยังต้องฝึกอีกหน่อย แต่ไม่เป็นไร! ทุกครั้งที่ทำจะดีขึ้นเรื่อยๆ 🌸'];
+  document.getElementById('r-emoji').textContent=info[0];
+  document.getElementById('r-score').textContent=sc+' / '+tot;
+  document.getElementById('r-xp').textContent='+'+sc*10+' XP';
+  document.getElementById('r-msg').textContent=info[1];
+  ['s1','s2','s3'].forEach((id,i)=>document.getElementById(id).classList.remove('on'));
+  setTimeout(()=>{if(p>=.4)document.getElementById('s1').classList.add('on')},300);
+  setTimeout(()=>{if(p>=.7)document.getElementById('s2').classList.add('on')},600);
+  setTimeout(()=>{if(p>=.9)document.getElementById('s3').classList.add('on')},900);
+}
+
+function retryQuiz(){startQuiz(QZ.cat);}
+
+function exitQuiz(show=true){
+  document.getElementById('qz-cats').style.display='block';
+  document.getElementById('qz-active').style.display='none';
+  document.getElementById('qz-result').style.display='none';
+  if(show){
+    document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+    document.getElementById('pg-quiz').classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
+    document.getElementById('nb-quiz').classList.add('active');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// EX 7: ARTIKEL-ERGÄNZUNG
+// ═══════════════════════════════════════════════════
+const AR_QS=[
+  {s:'___ Berg ist sehr hoch.',opts:['Der','Die','Das','Den'],ans:0,tip:'der Berg → maskulin → Nominativ: Der'},
+  {s:'___ Küche ist groß und hell.',opts:['Der','Die','Das','Den'],ans:1,tip:'die Küche → feminin → Nominativ: Die'},
+  {s:'___ Zimmer ist gemütlich.',opts:['Der','Die','Das','Den'],ans:2,tip:'das Zimmer → neutrum → Nominativ: Das'},
+  {s:'___ See ist ruhig und schön.',opts:['Der','Die','Das','Den'],ans:0,tip:'der See → maskulin → Nominativ: Der'},
+  {s:'Ich sehe ___ Berg.',opts:['der','die','das','den'],ans:3,tip:'Berg = maskulin → Akkusativ maskulin: den'},
+  {s:'Er sucht ___ Wohnung.',opts:['der','die','das','den'],ans:1,tip:'die Wohnung → feminin → Akkusativ feminin: die (gleich!)'},
+  {s:'Wir mieten ___ Zimmer.',opts:['der','die','das','den'],ans:2,tip:'das Zimmer → neutrum → Akkusativ neutrum: das (gleich!)'},
+  {s:'Sie wohnt in ___ Stadt.',opts:['der','die','das','den'],ans:0,tip:'in + Dativ: die Stadt → Dativ feminin = der'},
+];
+let arAnswered=[];
+function initAR(){arAnswered=new Array(AR_QS.length).fill(null);renderAR();const r=document.getElementById('ar-result');if(r)r.style.display='none';}
+function renderAR(){
+  document.getElementById('ar-questions').innerHTML=AR_QS.map((q,qi)=>`
+    <div class="weil-q">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="font-size:15px;font-weight:600">${qi+1}. ${q.s}</span>
+        <span style="font-size:11px;color:var(--muted);background:#F0F0F8;padding:2px 8px;border-radius:10px;flex-shrink:0">${['Nom.m','Nom.f','Nom.n','Nom.m','Akk.m','Akk.f','Akk.n','Dat.f'][qi]}</span>
+      </div>
+      <div class="weil-opts" style="flex-direction:row;flex-wrap:wrap">
+        ${q.opts.map((o,oi)=>{let cls='weil-opt';if(arAnswered[qi]!==null){cls+=(oi===q.ans?' ok':(oi===arAnswered[qi]?' err':''));}
+        return `<button class="${cls}" style="flex:1;min-width:55px;text-align:center" ${arAnswered[qi]!==null?'disabled':''} onclick="arPick(${qi},${oi})">${o}</button>`;}).join('')}
+      </div>
+      ${arAnswered[qi]!==null?`<div style="font-size:12px;margin-top:6px;color:var(--muted)">💡 ${q.tip}</div>`:''}
+    </div>`).join('');
+}
+function arPick(qi,oi){if(arAnswered[qi]!==null)return;arAnswered[qi]=oi;if(oi===AR_QS[qi].ans){S.xp+=5;saveS();updateStats();}renderAR();
+  if(arAnswered.every(a=>a!==null)){const ok=arAnswered.filter((a,i)=>a===AR_QS[i].ans).length;const r=document.getElementById('ar-result');
+  r.className='ex-result '+(ok===AR_QS.length?'ok':ok>=6?'mix':'bad');r.textContent=`${ok}/${AR_QS.length} ถูก – `+(ok===AR_QS.length?'🎉 Alle Artikel stimmen!':'จำ: Akk. maskulin der→den · Dat. feminin die→der');r.style.display='block';}}
+
+// ═══════════════════════════════════════════════════
+// EX 8: PRONOMEN-SUBSTITUTION
+// ═══════════════════════════════════════════════════
+const PR_QS=[
+  {s:'Der Berg ist hoch. <b>___</b> ist hoch.',opts:['Er','Sie','Es','Ihn'],ans:0,exp:'der Berg → maskulin → Nom.: Er'},
+  {s:'Die Stadt ist groß. <b>___</b> ist groß.',opts:['Er','Sie','Es','Ihm'],ans:1,exp:'die Stadt → feminin → Nom.: Sie'},
+  {s:'Das Zimmer ist günstig. <b>___</b> ist günstig.',opts:['Er','Sie','Es','Den'],ans:2,exp:'das Zimmer → neutrum → Nom.: Es'},
+  {s:'Ich sehe den Berg. Ich sehe <b>___</b>.',opts:['er','ihn','ihm','sie'],ans:1,exp:'den Berg → maskulin Akkusativ → ihn'},
+  {s:'Ich vermisse die Mitbewohnerin. Ich vermisse <b>___</b>.',opts:['sie','ihr','ihn','es'],ans:0,exp:'die Mitbewohnerin → feminin Akkusativ → sie'},
+  {s:'Kannst du <b>___</b> helfen? (= Dativ von "ich")',opts:['mir','mich','ich','mein'],ans:0,exp:'helfen + Dativ: ich → mir\nKannst du mir helfen? = ช่วยฉันได้ไหม?'},
+];
+let prAnswered=[];
+function initPR(){prAnswered=new Array(PR_QS.length).fill(null);renderPR();const r=document.getElementById('pr-result');if(r)r.style.display='none';}
+function renderPR(){
+  document.getElementById('pr-questions').innerHTML=PR_QS.map((q,qi)=>`
+    <div class="weil-q">
+      <div class="weil-q-text">${qi+1}. ${q.s}</div>
+      <div class="weil-opts">${q.opts.map((o,oi)=>{let cls='weil-opt';if(prAnswered[qi]!==null){cls+=(oi===q.ans?' ok':(oi===prAnswered[qi]?' err':''));}
+      return `<button class="${cls}" ${prAnswered[qi]!==null?'disabled':''} onclick="prPick(${qi},${oi})">${o}</button>`;}).join('')}</div>
+      ${prAnswered[qi]!==null?`<div style="font-size:12px;margin-top:6px;color:var(--muted)">💡 ${q.exp.replace(/\n/g,'<br>')}</div>`:''}
+    </div>`).join('');
+}
+function prPick(qi,oi){if(prAnswered[qi]!==null)return;prAnswered[qi]=oi;if(oi===PR_QS[qi].ans){S.xp+=5;saveS();updateStats();}renderPR();
+  if(prAnswered.every(a=>a!==null)){const ok=prAnswered.filter((a,i)=>a===PR_QS[i].ans).length;const r=document.getElementById('pr-result');
+  r.className='ex-result '+(ok===PR_QS.length?'ok':ok>=4?'mix':'bad');r.textContent=`${ok}/${PR_QS.length} ถูก – `+(ok===PR_QS.length?'🎉 Pronomen verstanden!':'จำ: mask→er/ihn · fem→sie · neut→es · Dativ ich→mir');r.style.display='block';}}
+
+// ═══════════════════════════════════════════════════
+// EX 9: PLURAL-ÜBUNG
+// ═══════════════════════════════════════════════════
+const PL_QS=[
+  {sg:'der Berg',opts:['die Berge','die Bergen','die Bürge','die Berg'],ans:0,rule:'+e',tip:'Berg → Berge (+e, maskulin)'},
+  {sg:'die Stadt',opts:['die Stadten','die Städte','die Stadtse','die Städten'],ans:1,rule:'Uml.+e',tip:'Stadt → Städte (a→ä + -e)'},
+  {sg:'das Zimmer',opts:['die Zimmern','die Zimmers','die Zimmer','die Zimmere'],ans:2,rule:'gleich',tip:'Zimmer → Zimmer (Endung -er: kein Plural-Suffix)'},
+  {sg:'der Fluss',opts:['die Flusses','die Flüsse','die Flüssen','die Flusse'],ans:1,rule:'Uml.+e',tip:'Fluss → Flüsse (u→ü + -e)'},
+  {sg:'die Küste',opts:['die Küste','die Küsten','die Küstes','die Küstnen'],ans:1,rule:'+en',tip:'Küste → Küsten (feminin auf -e: +n)'},
+  {sg:'das Meer',opts:['die Meers','die Meeren','die Meere','die Meerе'],ans:2,rule:'+e',tip:'Meer → Meere (+e, neutrum)'},
+  {sg:'der See',opts:['die Sees','die See','die Seen','die Sее'],ans:2,rule:'+n',tip:'See → Seen (+n)'},
+  {sg:'das Tal',opts:['die Talen','die Tales','die Tal','die Täler'],ans:3,rule:'Uml.+er',tip:'Tal → Täler (a→ä + -er)'},
+];
+let plAnswered=[];
+function initPL(){plAnswered=new Array(PL_QS.length).fill(null);renderPL();const r=document.getElementById('pl-result');if(r)r.style.display='none';}
+function renderPL(){
+  document.getElementById('pl-questions').innerHTML=PL_QS.map((q,qi)=>`
+    <div class="weil-q">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="font-size:15px;font-weight:600">${qi+1}. Plural von <b>${q.sg}</b>?</span>
+        <span style="font-size:11px;color:var(--muted);background:#F0F0F8;padding:2px 8px;border-radius:10px">${q.rule}</span>
+      </div>
+      <div class="weil-opts">${q.opts.map((o,oi)=>{let cls='weil-opt';if(plAnswered[qi]!==null){cls+=(oi===q.ans?' ok':(oi===plAnswered[qi]?' err':''));}
+      return `<button class="${cls}" ${plAnswered[qi]!==null?'disabled':''} onclick="plPick(${qi},${oi})">${o}</button>`;}).join('')}</div>
+      ${plAnswered[qi]!==null?`<div style="font-size:12px;margin-top:6px;color:var(--muted)">💡 ${q.tip}</div>`:''}
+    </div>`).join('');
+}
+function plPick(qi,oi){if(plAnswered[qi]!==null)return;plAnswered[qi]=oi;if(oi===PL_QS[qi].ans){S.xp+=5;saveS();updateStats();}renderPL();
+  if(plAnswered.every(a=>a!==null)){const ok=plAnswered.filter((a,i)=>a===PL_QS[i].ans).length;const r=document.getElementById('pl-result');
+  r.className='ex-result '+(ok===PL_QS.length?'ok':ok>=6?'mix':'bad');r.textContent=`${ok}/${PL_QS.length} ถูก – `+(ok===PL_QS.length?'🎉 Alle Pluralformen korrekt!':'Tipp: -er/-el/-en → gleich · a/o/u oft Umlaut');r.style.display='block';}}
+
+// ═══════════════════════════════════════════════════
+// EX 10: LANDSCHAFTEN ZUORDNEN
+// ═══════════════════════════════════════════════════
+const LA_QS=[
+  {desc:'Hier kann man schwimmen und Boot fahren. Es ist kein Meer – es liegt mitten im Land.',opts:['der See','die Wiese','der Wald','der Berg'],ans:0,exp:'der See = ทะเลสาบ – Wasser mitten im Land'},
+  {desc:'Es ist sehr hoch. Man kann wandern und klettern. Im Winter gibt es Schnee.',opts:['das Meer','der Berg','der Fluss','das Tal'],ans:1,exp:'der Berg = ภูเขา – hoch, Schnee, wandern'},
+  {desc:'Hier wachsen sehr viele Bäume. Es ist grün und schattig. Man kann Pilze suchen.',opts:['die Küste','der Wald','das Gebirge','der See'],ans:1,exp:'der Wald = ป่า – viele Bäume, grün'},
+  {desc:'Das Wasser fließt von den Bergen ins Meer. Es ist breiter als ein Bach.',opts:['der See','die Küste','der Fluss','die Wiese'],ans:2,exp:'der Fluss = แม่น้ำ – fließendes Wasser von Berg zum Meer'},
+  {desc:'Hier trifft das Land auf das Meer. Man hört die Wellen und sieht Schiffe.',opts:['der Wald','die Küste','der See','der Berg'],ans:1,exp:'die Küste = ชายฝั่ง – Land trifft Meer'},
+  {desc:'Es ist flach und grün. Hier wächst Gras. Kühe und Schafe grasen hier.',opts:['die Küste','der Berg','die Wiese','das Gebirge'],ans:2,exp:'die Wiese = ทุ่งหญ้า – flach, grün, Gras, Tiere'},
+];
+let laAnswered=[];
+function initLA(){laAnswered=new Array(LA_QS.length).fill(null);renderLA();const r=document.getElementById('la-result');if(r)r.style.display='none';}
+function renderLA(){
+  document.getElementById('la-questions').innerHTML=LA_QS.map((q,qi)=>`
+    <div class="weil-q">
+      <div class="weil-q-text" style="font-style:italic;font-weight:normal">${qi+1}. "${q.desc}"</div>
+      <div class="weil-opts">${q.opts.map((o,oi)=>{let cls='weil-opt';if(laAnswered[qi]!==null){cls+=(oi===q.ans?' ok':(oi===laAnswered[qi]?' err':''));}
+      return `<button class="${cls}" ${laAnswered[qi]!==null?'disabled':''} onclick="laPick(${qi},${oi})">${o}</button>`;}).join('')}</div>
+      ${laAnswered[qi]!==null?`<div style="font-size:12px;margin-top:6px;color:var(--muted)">💡 ${q.exp}</div>`:''}
+    </div>`).join('');
+}
+function laPick(qi,oi){if(laAnswered[qi]!==null)return;laAnswered[qi]=oi;if(oi===LA_QS[qi].ans){S.xp+=5;saveS();updateStats();}renderLA();
+  if(laAnswered.every(a=>a!==null)){const ok=laAnswered.filter((a,i)=>a===LA_QS[i].ans).length;const r=document.getElementById('la-result');
+  r.className='ex-result '+(ok===LA_QS.length?'ok':ok>=4?'mix':'bad');r.textContent=`${ok}/${LA_QS.length} ถูก – `+(ok===LA_QS.length?'🎉 Alle Landschaften erkannt!':'ทบทวนคำศัพท์ Natur/Landschaft อีกครั้ง');r.style.display='block';}}
+
+// ═══════════════════════════════════════════════════
+// EX 11: WASSERSTADT HAMBURG
+// ═══════════════════════════════════════════════════
+const WS_QS=[
+  {q:'Wofür ist Hamburg bekannt?',opts:['Als Wasserstadt mit Elbe, Alster und Kanälen','Als Bergstadt in den Alpen','Als Wüstenstadt','Als Waldstadt'],ans:0,exp:'Im Text: "Hamburg ist bekannt als Wasserstadt. Die Elbe, die Alster und viele Kanäle..."'},
+  {q:'Wann ist der Fischmarkt geöffnet?',opts:['Sonntags früh (manchmal ab 5 Uhr)','Jeden Tag 9–18 Uhr','Nur samstags','Montags–freitags'],ans:0,exp:'Im Text: "Der Fischmarkt ... ist jeden Sonntag früh morgens geöffnet – manchmal schon um 5 Uhr!"'},
+  {q:'Was war die Speicherstadt früher?',opts:['Ein Lagerhaus für Gewürze, Kaffee und Teppiche','Ein Konzerthaus','Ein Museum','Eine Schule'],ans:0,exp:'Im Text: "Sie war früher ein Lagerhaus für Gewürze, Kaffee und Teppiche."'},
+  {q:'Was ist heute in der Speicherstadt?',opts:['Museen, Büros und das Miniatur Wunderland','Nur leere Lagerhäuser','Eine Universität','Ein Fußballstadion'],ans:0,exp:'Im Text: "Heute sind dort Museen, Büros und das berühmte Miniatur Wunderland."'},
+  {q:'Wann wurde die Elbphilharmonie eröffnet?',opts:['2017','2010','2005','2020'],ans:0,exp:'Im Text: "Sie wurde 2017 eröffnet und ist jetzt eines der bekanntesten Gebäude in Deutschland."'},
+];
+let wsAnswered=[];
+function initWS(){wsAnswered=new Array(WS_QS.length).fill(null);renderWS();const r=document.getElementById('ws-result');if(r)r.style.display='none';}
+function renderWS(){
+  document.getElementById('ws-questions').innerHTML=WS_QS.map((q,qi)=>`
+    <div class="weil-q">
+      <div class="weil-q-text">${qi+1}. ${q.q}</div>
+      <div class="weil-opts">${q.opts.map((o,oi)=>{let cls='weil-opt';if(wsAnswered[qi]!==null){cls+=(oi===q.ans?' ok':(oi===wsAnswered[qi]?' err':''));}
+      return `<button class="${cls}" ${wsAnswered[qi]!==null?'disabled':''} onclick="wsPick(${qi},${oi})">${o}</button>`;}).join('')}</div>
+      ${wsAnswered[qi]!==null?`<div style="font-size:12px;margin-top:6px;color:var(--muted)">💡 ${q.exp}</div>`:''}
+    </div>`).join('');
+}
+function wsPick(qi,oi){if(wsAnswered[qi]!==null)return;wsAnswered[qi]=oi;if(oi===WS_QS[qi].ans){S.xp+=10;saveS();updateStats();}renderWS();
+  if(wsAnswered.every(a=>a!==null)){const ok=wsAnswered.filter((a,i)=>a===WS_QS[i].ans).length;const r=document.getElementById('ws-result');
+  r.className='ex-result '+(ok===WS_QS.length?'ok':ok>=3?'mix':'bad');r.textContent=`${ok}/${WS_QS.length} ถูก – `+(ok===WS_QS.length?'🎉 Hamburg-Expertin! Ausgezeichnet!':'Tipp: อ่านข้อความหา Schlüsselwörter ที่ตรงกับคำถาม');r.style.display='block';}}
+
+// ═══════════════════════════════════════════════════
+// EX 12: DAS VORFELD – SATZSTELLUNG
+// ═══════════════════════════════════════════════════
+const VF_QS=[
+  {q:'Wählen Sie die richtige Wortstellung (Zeitangabe "Morgen" auf Position 1):',
+   opts:['Morgen fahre ich nach Berlin.','Morgen ich fahre nach Berlin.','Morgen ich nach Berlin fahre.','Fahre ich morgen nach Berlin?'],
+   ans:0,exp:'Pos.1: Morgen → Pos.2: fahre (Verb!) → Pos.3+: ich nach Berlin\n❌ "Morgen ICH fahre" → Verb muss auf Position 2!'},
+  {q:'Was kommt auf Position 2? "Heute ___ sie von zuhause."',
+   opts:['arbeitet sie','arbeitet','sie arbeitet','heute arbeitet'],
+   ans:1,exp:'Pos.1: Heute → Pos.2: arbeitet (Verb!) → dann: sie\n✅ "Heute ARBEITET sie von zuhause."'},
+  {q:'Perfekt + Vorfeld: Welcher Satz ist richtig?',
+   opts:['Gestern hat sie die Stelle bekommen.','Gestern sie hat die Stelle bekommen.','Gestern sie die Stelle bekommen hat.','Gestern bekommen hat sie die Stelle.'],
+   ans:0,exp:'Perfekt: Hilfsverb auf Pos.2, Partizip ans Ende!\n✅ "Gestern HAT sie die Stelle BEKOMMEN." ✓'},
+  {q:'"deshalb" + Inversion: Was ist richtig?',
+   opts:['Er ist krank. Deshalb kommt er nicht.','Er ist krank. Deshalb er kommt nicht.','Er ist krank, deshalb kommt er nicht.','Er ist krank. Deshalb nicht kommt er.'],
+   ans:0,exp:'deshalb = Pos.1 → Inversion: deshalb + VERB + Subjekt\n✅ "Deshalb KOMMT ER nicht." ✓\n❌ "deshalb er kommt" → falsch!'},
+];
+let vfAnswered=[];
+function initVF(){vfAnswered=new Array(VF_QS.length).fill(null);renderVF();const r=document.getElementById('vf-result');if(r)r.style.display='none';}
+function renderVF(){
+  document.getElementById('vf-questions').innerHTML=VF_QS.map((q,qi)=>`
+    <div class="weil-q">
+      <div class="weil-q-text">${qi+1}. ${q.q}</div>
+      <div class="weil-opts">${q.opts.map((o,oi)=>{let cls='weil-opt';if(vfAnswered[qi]!==null){cls+=(oi===q.ans?' ok':(oi===vfAnswered[qi]?' err':''));}
+      return `<button class="${cls}" ${vfAnswered[qi]!==null?'disabled':''} onclick="vfPick(${qi},${oi})">${o}</button>`;}).join('')}</div>
+      ${vfAnswered[qi]!==null?`<div style="font-size:12px;margin-top:6px;color:var(--muted)">💡 ${q.exp.replace(/\n/g,'<br>')}</div>`:''}
+    </div>`).join('');
+}
+function vfPick(qi,oi){if(vfAnswered[qi]!==null)return;vfAnswered[qi]=oi;if(oi===VF_QS[qi].ans){S.xp+=10;saveS();updateStats();}renderVF();
+  if(vfAnswered.every(a=>a!==null)){const ok=vfAnswered.filter((a,i)=>a===VF_QS[i].ans).length;const r=document.getElementById('vf-result');
+  r.className='ex-result '+(ok===VF_QS.length?'ok':ok>=3?'mix':'bad');r.textContent=`${ok}/${VF_QS.length} ถูก – `+(ok===VF_QS.length?'🎉 Satzstellung perfekt!':'จำ: Verb immer auf Position 2 · Inversion bei deshalb/heute/morgen...');r.style.display='block';}}
+
+// ═══════════════════════════════════════════════════
+// EX 13: NOMEN ODER ADJEKTIV?
+// ═══════════════════════════════════════════════════
+const NA_WORDS=[
+  {w:'gemütlich',t:'adj'},{w:'die Wohnung',t:'nomen'},{w:'günstig',t:'adj'},
+  {w:'die Miete',t:'nomen'},{w:'teuer',t:'adj'},{w:'das Zimmer',t:'nomen'},
+  {w:'modern',t:'adj'},{w:'der Balkon',t:'nomen'},{w:'ruhig',t:'adj'},
+  {w:'der Kollege',t:'nomen'},{w:'wichtig',t:'adj'},{w:'die Stelle',t:'nomen'},
+];
+let naSorted={adj:[],nomen:[]};
+let naRemaining=[];
+function initNA(){
+  naSorted={adj:[],nomen:[]};naRemaining=[...NA_WORDS].sort(()=>Math.random()-.5);
+  renderNA();const r=document.getElementById('na-result');if(r)r.style.display='none';
+}
+function renderNA(){
+  const done=naRemaining.length===0;
+  document.getElementById('na-content').innerHTML=`
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px">คลิกคำ → เลือก Nomen หรือ Adjektiv → จัดเข้ากลุ่ม</p>
+    <div id="na-bank" class="word-bank" style="margin-bottom:14px">
+      ${naRemaining.map((item,i)=>`<button class="wb-word" onclick="naClickWord(${i})">${item.w}</button>`).join('')}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <div style="background:#F0FFF4;border:2px solid #C8E6C9;border-radius:12px;padding:12px;min-height:70px">
+        <div style="font-size:11px;font-weight:700;color:#2E7D32;margin-bottom:8px;text-transform:uppercase">📝 Nomen</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${naSorted.nomen.map(w=>`<span style="background:#C8E6C9;color:#1B5E20;padding:4px 10px;border-radius:14px;font-size:13px;font-weight:600">${w}</span>`).join('')}</div>
+      </div>
+      <div style="background:#FFF3E0;border:2px solid #FFE0B2;border-radius:12px;padding:12px;min-height:70px">
+        <div style="font-size:11px;font-weight:700;color:#E65100;margin-bottom:8px;text-transform:uppercase">🎨 Adjektiv</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${naSorted.adj.map(w=>`<span style="background:#FFE0B2;color:#BF360C;padding:4px 10px;border-radius:14px;font-size:13px;font-weight:600">${w}</span>`).join('')}</div>
+      </div>
+    </div>
+    ${done?'<button class="ex-check-btn" onclick="checkNA()">✅ Überprüfen</button>':''}
+    <button class="ex-reset-btn" onclick="initNA()" style="margin-top:8px">🔄 Neu starten</button>`;
+}
+function naClickWord(i){
+  const item=naRemaining[i];
+  const bank=document.getElementById('na-bank');
+  const btns=bank.querySelectorAll('.wb-word');
+  btns[i].outerHTML=`<span style="display:inline-flex;gap:4px;align-items:center;background:#F0F0F8;padding:4px 8px;border-radius:12px">
+    <span style="font-size:13px;font-weight:600;color:var(--txt)">${item.w}:</span>
+    <button style="background:#4CAF50;color:#fff;border:none;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:inherit" onclick="naAssign(${i},'nomen')">Nomen</button>
+    <button style="background:#FF9800;color:#fff;border:none;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:inherit" onclick="naAssign(${i},'adj')">Adjektiv</button>
+  </span>`;
+}
+function naAssign(i,type){
+  const item=naRemaining[i];naSorted[type].push(item.w);naRemaining.splice(i,1);renderNA();
+}
+function checkNA(){
+  let errors=[];
+  NA_WORDS.forEach(item=>{
+    if(naSorted.adj.includes(item.w)&&item.t!=='adj') errors.push(item.w);
+    if(naSorted.nomen.includes(item.w)&&item.t!=='nomen') errors.push(item.w);
+  });
+  const ok=NA_WORDS.length-errors.length;
+  const r=document.getElementById('na-result');
+  r.className='ex-result '+(errors.length===0?'ok':errors.length<=2?'mix':'bad');
+  r.innerHTML=errors.length===0?'🎉 Perfekt! Alle Wörter richtig sortiert! +15 XP':
+    `${ok}/${NA_WORDS.length} ถูก – คำที่ผิด: <b>${errors.join(', ')}</b><br><small>💡 Nomen: มี Artikel (der/die/das) · Adjektiv: อธิบายคุณสมบัติ (groß, teuer...)</small>`;
+  r.style.display='block';
+  if(errors.length===0){S.xp+=15;saveS();updateStats();}
+}
+
+// ═══════════════════════════════════════════════════
+// EX 14: FREIZEIT – WELCHES VERB PASST?
+// ═══════════════════════════════════════════════════
+const FZ_QS=[
+  {s:'Am Wochenende ___ wir oft ins Kino.',opts:['gehen','machen','spielen','treiben'],ans:0,tip:'ins Kino gehen ✓ (gehen + Ziel)'},
+  {s:'Ich ___ gern Sport im Fitnessstudio.',opts:['treibe','gehe','spiele','mache'],ans:0,tip:'Sport treiben ✓ (fester Ausdruck)'},
+  {s:'Wir ___ einen Ausflug in die Berge.',opts:['machen','gehen','spielen','treiben'],ans:0,tip:'einen Ausflug machen ✓ (fester Ausdruck)'},
+  {s:'Er ___ jeden Tag Tennis.',opts:['spielt','macht','geht','treibt'],ans:0,tip:'Tennis spielen ✓ (Ballsport → spielen)'},
+  {s:'Am Nachmittag ___ ich mit Freunden spazieren.',opts:['gehe','mache','spiele','treibe'],ans:0,tip:'spazieren gehen ✓ (gehen + Infinitiv)'},
+  {s:'Sie ___ gern Fotos von der Natur.',opts:['macht','geht','spielt','treibt'],ans:0,tip:'Fotos machen ✓ (fester Ausdruck)'},
+  {s:'Wir ___ uns am Samstag im Park.',opts:['treffen','gehen','machen','spielen'],ans:0,tip:'sich treffen ✓ (sich treffen = พบกัน)'},
+];
+let fzAnswered=[];
+function initFZ(){fzAnswered=new Array(FZ_QS.length).fill(null);renderFZ();const r=document.getElementById('fz-result');if(r)r.style.display='none';}
+function renderFZ(){
+  document.getElementById('fz-questions').innerHTML=FZ_QS.map((q,qi)=>`
+    <div class="weil-q">
+      <div class="weil-q-text">${qi+1}. ${q.s}</div>
+      <div class="weil-opts" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${q.opts.map((o,oi)=>{let cls='weil-opt';if(fzAnswered[qi]!==null){cls+=(oi===q.ans?' ok':(oi===fzAnswered[qi]?' err':''));}
+        return `<button class="${cls}" ${fzAnswered[qi]!==null?'disabled':''} onclick="fzPick(${qi},${oi})">${o}</button>`;}).join('')}
+      </div>
+      ${fzAnswered[qi]!==null?`<div style="font-size:12px;margin-top:6px;color:var(--muted)">💡 ${q.tip}</div>`:''}
+    </div>`).join('');
+}
+function fzPick(qi,oi){if(fzAnswered[qi]!==null)return;fzAnswered[qi]=oi;if(oi===FZ_QS[qi].ans){S.xp+=5;saveS();updateStats();}renderFZ();
+  if(fzAnswered.every(a=>a!==null)){const ok=fzAnswered.filter((a,i)=>a===FZ_QS[i].ans).length;const r=document.getElementById('fz-result');
+  r.className='ex-result '+(ok===FZ_QS.length?'ok':ok>=5?'mix':'bad');r.textContent=`${ok}/${FZ_QS.length} ถูก – `+(ok===FZ_QS.length?'🎉 Alle Verben richtig!':'จำ: spielen(กีฬา/ดนตรี) · machen(Ausflug/Fotos) · gehen(ins Kino/schwimmen) · treiben(Sport)');r.style.display='block';}}
+
+// ═══════════════════════════════════════════════════
+// EX 15: PRÜFUNGSTRAINING LESEN
+// ═══════════════════════════════════════════════════
+const PT_QS=[
+  {q:'1. Wie groß ist das Zimmer?',opts:['a) 18 m²','b) 20 m²','c) 15 m²'],ans:0,exp:'Im Text: "Das Zimmer ist 18 m² groß" → a)'},
+  {q:'2. Was kostet die Miete?',opts:['a) 450 Euro warm','b) 500 Euro kalt','c) 400 Euro'],ans:0,exp:'Im Text: "Die Miete beträgt 450 Euro warm (inklusive Nebenkosten)" → a)'},
+  {q:'3. Was hat die WG zusätzlich?',opts:['a) Einen Balkon mit Parkblick','b) Einen Garten','c) Eine Garage'],ans:0,exp:'Im Text: "Wir haben auch einen Balkon mit Blick auf den Park" → a)'},
+  {q:'4. Wie weit ist die WG vom Hauptbahnhof?',opts:['a) 5 Minuten zu Fuß','b) 10 Minuten mit dem Bus','c) 2 Minuten mit dem Fahrrad'],ans:0,exp:'Im Text: "nur 5 Minuten zu Fuß vom Hauptbahnhof" → a)'},
+  {q:'5. Wer wohnt schon in der WG?',opts:['a) Zwei Studentinnen (22 und 25 Jahre)','b) Ein junges Paar','c) Drei Studenten'],ans:0,exp:'Im Text: "Wir sind 2 Studentinnen (22 und 25 Jahre alt)" → a)'},
+];
+let ptAnswered=[];
+function initPT(){ptAnswered=new Array(PT_QS.length).fill(null);renderPT();const r=document.getElementById('pt-result');if(r)r.style.display='none';}
+function renderPT(){
+  document.getElementById('pt-questions').innerHTML=PT_QS.map((q,qi)=>`
+    <div class="weil-q">
+      <div class="weil-q-text">${q.q}</div>
+      <div class="weil-opts">${q.opts.map((o,oi)=>{let cls='weil-opt';if(ptAnswered[qi]!==null){cls+=(oi===q.ans?' ok':(oi===ptAnswered[qi]?' err':''));}
+      return `<button class="${cls}" ${ptAnswered[qi]!==null?'disabled':''} onclick="ptPick(${qi},${oi})">${o}</button>`;}).join('')}</div>
+      ${ptAnswered[qi]!==null?`<div style="font-size:12px;margin-top:6px;color:var(--muted)">💡 ${q.exp}</div>`:''}
+    </div>`).join('');
+}
+function ptPick(qi,oi){if(ptAnswered[qi]!==null)return;ptAnswered[qi]=oi;if(oi===PT_QS[qi].ans){S.xp+=10;saveS();updateStats();}renderPT();
+  if(ptAnswered.every(a=>a!==null)){const ok=ptAnswered.filter((a,i)=>a===PT_QS[i].ans).length;const r=document.getElementById('pt-result');
+  r.className='ex-result '+(ok===PT_QS.length?'ok':ok>=3?'mix':'bad');r.textContent=`${ok}/${PT_QS.length} ถูก – `+(ok===PT_QS.length?'🎉 Leseverständnis perfekt! Prüfungsfit!':'Tipp: หา Schlüsselwörter ในข้อความที่ตรงกับคำถาม');r.style.display='block';}}
+
+// ═══════════════════════════════════════════════════
+// VOCABULARY
+// ═══════════════════════════════════════════════════
+function renderVocab(){
+  const q=(document.getElementById('v-search').value||'').toLowerCase();
+  const rows=VOCAB.filter(v=>{
+    const mc=vCat==='all'||v.cat===vCat;
+    const ms=!q||v.de.toLowerCase().includes(q)||v.th.includes(q)||v.ph.toLowerCase().includes(q);
+    return mc&&ms;
+  });
+  document.getElementById('vtbody').innerHTML=rows.map(v=>`
+    <tr>
+      <td><div class="vde">${v.de}</div></td>
+      <td><div class="vph">[${v.ph}]</div></td>
+      <td>${v.th}</td>
+    </tr>`).join('');
+}
+
+function setVCat(c,btn){
+  vCat=c;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  renderVocab();
+}
+
+// ═══════════════════════════════════════════════════
+// STATS
+// ═══════════════════════════════════════════════════
+function updateStats(){
+  document.getElementById('h-xp').textContent=S.xp;
+  document.getElementById('h-ok').textContent=S.correct;
+  document.getElementById('h-str').textContent=S.streak;
+  const maxXP=370, pct=Math.min(100,Math.round((S.xp/maxXP)*100));
+  document.getElementById('h-bar').style.width=pct+'%';
+  document.getElementById('h-pct').textContent=pct+'%';
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+loadS();
+renderVocab();
+</script>
+</body>
+</html>
